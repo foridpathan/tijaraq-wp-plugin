@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<ruleset name="TijaraQ WooCommerce plugin">
+    <description>WordPress Coding Standards for the TijaraQ plugin.</description>
+    <file>tijaraq.php</file>
+    <file>uninstall.php</file>
+    <file>includes</file>
+    <arg name="extensions" value="php"/>
+    <arg value="sp"/>
+
+    <config name="minimum_wp_version" value="6.4"/>
+    <config name="testVersion" value="7.4-"/>
+
+    <rule ref="WordPress-Extra">
+        <!-- Classes follow PSR-style class-name.php files via the plugin autoloader. -->
+        <exclude name="WordPress.Files.FileName.InvalidClassFileName"/>
+        <!-- Short array syntax and PSR-12 spacing are used throughout. -->
+        <exclude name="Universal.Arrays.DisallowShortArraySyntax"/>
+        <exclude name="Generic.WhiteSpace.DisallowSpaceIndent"/>
+        <exclude name="WordPress.WhiteSpace.ControlStructureSpacing"/>
+        <exclude name="WordPress.WhiteSpace.OperatorSpacing"/>
+        <exclude name="PEAR.Functions.FunctionCallSignature"/>
+        <exclude name="Generic.Functions.OpeningFunctionBraceKernighanRitchie"/>
+        <exclude name="WordPress.NamingConventions.ValidVariableName"/>
+        <exclude name="Squiz.Commenting"/>
+        <exclude name="Generic.Commenting"/>
+        <exclude name="Universal.Operators.DisallowShortTernary"/>
+        <exclude name="Generic.Classes.OpeningBraceSameLine"/>
+        <exclude name="Universal.ControlStructures.DisallowLonelyIf"/>
+        <exclude name="WordPress.PHP.YodaConditions"/>
+        <exclude name="Generic.Arrays.DisallowShortArraySyntax"/>
+        <exclude name="NormalizedArrays.Arrays.CommaAfterLast"/>
+        <exclude name="Generic.Formatting.MultipleStatementAlignment"/>
+        <exclude name="WordPress.Arrays.MultipleStatementAlignment"/>
+        <exclude name="PSR2.Classes.PropertyDeclaration"/>
+        <exclude name="Universal.Files.SeparateFunctionsFromOO"/>
+        <exclude name="WordPress.Arrays.ArrayDeclarationSpacing"/>
+    </rule>
+    <rule ref="WordPress.WP.I18n">
+        <properties>
+            <property name="text_domain" type="array">
+                <element value="tijaraq"/>
+            </property>
+        </properties>
+    </rule>
+    <rule ref="WordPress.WP.Capabilities">
+        <properties>
+            <property name="custom_capabilities" type="array">
+                <element value="manage_woocommerce"/>
+            </property>
+        </properties>
+    </rule>
+    <rule ref="PHPCompatibilityWP"/>
+</ruleset>

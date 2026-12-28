@@ -1,0 +1,512 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the TijaraQ package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: TijaraQ 0.3.0\n"
+"Report-Msgid-Bugs-To: support@tijaraq.com\n"
+"POT-Creation-Date: 2026-10-07 15:10+0600\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: tijaraq.php:66
+msgid "TijaraQ requires WooCommerce to be installed and active."
+msgstr ""
+
+#: tijaraq.php:77
+msgid ""
+"TijaraQ requires Action Scheduler, which ships with WooCommerce - it appears "
+"unavailable."
+msgstr ""
+
+#: includes/class-ajax-handlers.php:28
+msgid "Permission denied."
+msgstr ""
+
+#: includes/class-ajax-handlers.php:71
+msgid "Missing product selection."
+msgstr ""
+
+#: includes/class-ajax-handlers.php:92 includes/class-ajax-handlers.php:107
+msgid "Invalid request."
+msgstr ""
+
+#: includes/class-ajax-handlers.php:129
+msgid "This event cannot be retried."
+msgstr ""
+
+#: includes/class-api-client.php:25
+msgid "This store is not connected to TijaraQ."
+msgstr ""
+
+#. translators: %d: HTTP status code
+#: includes/class-api-client.php:57
+#, php-format
+msgid "TijaraQ request failed (HTTP %d)."
+msgstr ""
+
+#: includes/class-connect-page.php:36 includes/class-connect-page.php:87
+msgid "Connect to TijaraQ"
+msgstr ""
+
+#: includes/class-connect-page.php:37 includes/class-dashboard-page.php:26
+#: includes/class-dashboard-page.php:64 includes/class-order-status.php:35
+#: includes/class-order-status.php:61
+#: includes/class-product-mapping-metabox.php:26
+#: includes/class-product-mapping-metabox.php:105
+msgid "TijaraQ"
+msgstr ""
+
+#: includes/class-connect-page.php:73 includes/class-connect-page.php:110
+msgid "You do not have permission to connect this store."
+msgstr ""
+
+#: includes/class-connect-page.php:80
+msgid ""
+"Missing or invalid connection request. Start the connection from TijaraQ, "
+"not from this page."
+msgstr ""
+
+#: includes/class-connect-page.php:84
+msgid "This connection request does not come from TijaraQ and was blocked."
+msgstr ""
+
+#. translators: %s: platform host name
+#: includes/class-connect-page.php:90
+#, php-format
+msgid "This store will send its products, stock and orders to %s."
+msgstr ""
+
+#: includes/class-connect-page.php:95
+msgid ""
+"This store is already connected. Authorizing again replaces the existing "
+"connection."
+msgstr ""
+
+#: includes/class-connect-page.php:103
+msgid "Authorize connection"
+msgstr ""
+
+#: includes/class-connect-page.php:119
+msgid "Missing or invalid connection request."
+msgstr ""
+
+#: includes/class-connect-page.php:137
+msgid "Could not reach TijaraQ: "
+msgstr ""
+
+#: includes/class-connect-page.php:145
+msgid ""
+"TijaraQ rejected the connection. The connect link may have expired - start "
+"again from TijaraQ."
+msgstr ""
+
+#: includes/class-connect-page.php:164 includes/class-dashboard-page.php:246
+#: includes/class-dashboard-page.php:297
+msgid "You do not have permission to do this."
+msgstr ""
+
+#: includes/class-dashboard-page.php:40
+msgid "Queued"
+msgstr ""
+
+#: includes/class-dashboard-page.php:40
+msgid "Could not retry"
+msgstr ""
+
+#: includes/class-dashboard-page.php:47
+msgid "Connection"
+msgstr ""
+
+#: includes/class-dashboard-page.php:48
+msgid "Sync log"
+msgstr ""
+
+#: includes/class-dashboard-page.php:49
+msgid "Settings"
+msgstr ""
+
+#: includes/class-dashboard-page.php:50
+msgid "Health check"
+msgstr ""
+
+#: includes/class-dashboard-page.php:57
+msgid "You do not have permission to view this page."
+msgstr ""
+
+#: includes/class-dashboard-page.php:67
+msgid "Store connected to TijaraQ."
+msgstr ""
+
+#: includes/class-dashboard-page.php:68
+msgid "Store disconnected from TijaraQ."
+msgstr ""
+
+#: includes/class-dashboard-page.php:69
+msgid "Connection check sent - see the sync log shortly."
+msgstr ""
+
+#: includes/class-dashboard-page.php:70
+msgid "Settings saved."
+msgstr ""
+
+#: includes/class-dashboard-page.php:110 includes/class-dashboard-page.php:173
+msgid "Status"
+msgstr ""
+
+#: includes/class-dashboard-page.php:112
+msgid "Connected"
+msgstr ""
+
+#: includes/class-dashboard-page.php:113 includes/class-dashboard-page.php:281
+msgid "Not connected"
+msgstr ""
+
+#: includes/class-dashboard-page.php:115
+msgid "Site URL"
+msgstr ""
+
+#: includes/class-dashboard-page.php:116
+msgid "Connected at"
+msgstr ""
+
+#: includes/class-dashboard-page.php:117
+msgid "TijaraQ host"
+msgstr ""
+
+#: includes/class-dashboard-page.php:121
+msgid ""
+"Start the connection from TijaraQ: Sales channels › Connect store › "
+"WooCommerce."
+msgstr ""
+
+#: includes/class-dashboard-page.php:130
+msgid "Run connection check"
+msgstr ""
+
+#: includes/class-dashboard-page.php:133
+msgid ""
+"Disconnect this store from TijaraQ? Stock and orders stop syncing until you "
+"reconnect from TijaraQ."
+msgstr ""
+
+#: includes/class-dashboard-page.php:136
+msgid "Disconnect"
+msgstr ""
+
+#: includes/class-dashboard-page.php:149
+msgid "All statuses"
+msgstr ""
+
+#: includes/class-dashboard-page.php:149
+msgid "Sent"
+msgstr ""
+
+#: includes/class-dashboard-page.php:149
+msgid "Retrying"
+msgstr ""
+
+#: includes/class-dashboard-page.php:149 includes/class-order-status.php:181
+msgid "Failed"
+msgstr ""
+
+#: includes/class-dashboard-page.php:149
+msgid "Requeued"
+msgstr ""
+
+#: includes/class-dashboard-page.php:160
+msgid "All events"
+msgstr ""
+
+#: includes/class-dashboard-page.php:163
+msgid "Filter"
+msgstr ""
+
+#: includes/class-dashboard-page.php:167
+msgid "No events yet."
+msgstr ""
+
+#: includes/class-dashboard-page.php:173
+msgid "Event"
+msgstr ""
+
+#: includes/class-dashboard-page.php:173
+msgid "Attempt"
+msgstr ""
+
+#: includes/class-dashboard-page.php:173
+msgid "Response"
+msgstr ""
+
+#: includes/class-dashboard-page.php:173
+msgid "Error"
+msgstr ""
+
+#: includes/class-dashboard-page.php:173
+msgid "When"
+msgstr ""
+
+#: includes/class-dashboard-page.php:189
+msgid "Retry"
+msgstr ""
+
+#: includes/class-dashboard-page.php:209
+msgid "Connect this store to TijaraQ first."
+msgstr ""
+
+#: includes/class-dashboard-page.php:227
+msgid "Stock sync direction"
+msgstr ""
+
+#: includes/class-dashboard-page.php:228
+msgid "Two-way (stock changes in WooCommerce update TijaraQ)"
+msgstr ""
+
+#: includes/class-dashboard-page.php:228
+msgid "TijaraQ to WooCommerce only"
+msgstr ""
+
+#: includes/class-dashboard-page.php:233
+msgid "Safety buffer"
+msgstr ""
+
+#: includes/class-dashboard-page.php:233
+msgid "Units held back from WooCommerce to avoid overselling."
+msgstr ""
+
+#: includes/class-dashboard-page.php:235
+msgid "Mapping"
+msgstr ""
+
+#: includes/class-dashboard-page.php:235
+msgid "Map products automatically when SKU or barcode match exactly"
+msgstr ""
+
+#: includes/class-dashboard-page.php:236
+msgid "Notifications"
+msgstr ""
+
+#: includes/class-dashboard-page.php:236
+msgid "Notify me in TijaraQ when a sync fails"
+msgstr ""
+
+#: includes/class-dashboard-page.php:239
+msgid "Save settings"
+msgstr ""
+
+#: includes/class-dashboard-page.php:273
+msgid "WordPress"
+msgstr ""
+
+#: includes/class-dashboard-page.php:274
+msgid "WooCommerce"
+msgstr ""
+
+#: includes/class-dashboard-page.php:275
+msgid "PHP"
+msgstr ""
+
+#: includes/class-dashboard-page.php:276
+msgid "OpenSSL (secret encryption)"
+msgstr ""
+
+#: includes/class-dashboard-page.php:276
+msgid "Available"
+msgstr ""
+
+#: includes/class-dashboard-page.php:276 includes/class-dashboard-page.php:277
+msgid "Missing"
+msgstr ""
+
+#: includes/class-dashboard-page.php:277
+msgid "Action Scheduler"
+msgstr ""
+
+#. translators: 1: pending, 2: failed
+#: includes/class-dashboard-page.php:277
+#, php-format
+msgid "%1$d pending, %2$d failed"
+msgstr ""
+
+#: includes/class-dashboard-page.php:278
+msgid "WP-Cron"
+msgstr ""
+
+#: includes/class-dashboard-page.php:278
+msgid "Disabled (needs a server cron)"
+msgstr ""
+
+#: includes/class-dashboard-page.php:278
+msgid "Enabled"
+msgstr ""
+
+#: includes/class-dashboard-page.php:279
+msgid "Last event delivered"
+msgstr ""
+
+#: includes/class-dashboard-page.php:279
+msgid "Never"
+msgstr ""
+
+#: includes/class-dashboard-page.php:280
+msgid "Failed deliveries (stored)"
+msgstr ""
+
+#: includes/class-dashboard-page.php:281
+msgid "Round trip to TijaraQ"
+msgstr ""
+
+#: includes/class-dashboard-page.php:281
+msgid "OK"
+msgstr ""
+
+#. translators: %s: TijaraQ order number
+#: includes/class-order-status.php:78
+#, php-format
+msgid "TijaraQ order #%s"
+msgstr ""
+
+#: includes/class-order-status.php:84
+msgid "Open in TijaraQ"
+msgstr ""
+
+#: includes/class-order-status.php:87
+msgid "Retry sync"
+msgstr ""
+
+#: includes/class-order-status.php:103
+msgid "Retry started."
+msgstr ""
+
+#: includes/class-order-status.php:103
+msgid "Could not retry this order."
+msgstr ""
+
+#: includes/class-order-status.php:179
+msgid "Synced"
+msgstr ""
+
+#: includes/class-order-status.php:180
+msgid "Pending"
+msgstr ""
+
+#: includes/class-order-status.php:182
+msgid "Not synced"
+msgstr ""
+
+#: includes/class-order-status.php:183
+msgid "Unknown"
+msgstr ""
+
+#: includes/class-product-mapping-metabox.php:49
+#: includes/class-product-mapping-metabox.php:118
+msgid "Loading..."
+msgstr ""
+
+#: includes/class-product-mapping-metabox.php:50
+msgid "Could not load the TijaraQ mapping."
+msgstr ""
+
+#: includes/class-product-mapping-metabox.php:51
+msgid "Search TijaraQ by name, SKU or barcode"
+msgstr ""
+
+#: includes/class-product-mapping-metabox.php:52
+msgid "Searching..."
+msgstr ""
+
+#: includes/class-product-mapping-metabox.php:53
+msgid "No TijaraQ products found."
+msgstr ""
+
+#: includes/class-product-mapping-metabox.php:54
+msgid "Something went wrong - try again."
+msgstr ""
+
+#: includes/class-product-mapping-metabox.php:55
+msgid "Map"
+msgstr ""
+
+#: includes/class-product-mapping-metabox.php:56
+msgid "Mapped"
+msgstr ""
+
+#: includes/class-product-mapping-metabox.php:57
+msgid "Suggested"
+msgstr ""
+
+#: includes/class-product-mapping-metabox.php:58
+msgid "Unmapped"
+msgstr ""
+
+#: includes/class-product-mapping-metabox.php:59
+msgid "Ignored"
+msgstr ""
+
+#: includes/class-product-mapping-metabox.php:60
+msgid "Confirm"
+msgstr ""
+
+#: includes/class-product-mapping-metabox.php:61
+msgid "Reject"
+msgstr ""
+
+#: includes/class-product-mapping-metabox.php:62
+msgid "Unmap"
+msgstr ""
+
+#: includes/class-product-mapping-metabox.php:63
+msgid "Ignore"
+msgstr ""
+
+#: includes/class-product-mapping-metabox.php:64
+msgid "Find TijaraQ product"
+msgstr ""
+
+#. translators: %s: match percentage
+#: includes/class-product-mapping-metabox.php:66
+#, php-format
+msgid "%s%% match"
+msgstr ""
+
+#. translators: 1: SKU, 2: stock
+#: includes/class-product-mapping-metabox.php:68
+#, php-format
+msgid "SKU %1$s · %2$s in stock"
+msgstr ""
+
+#: includes/class-product-mapping-metabox.php:69
+msgid "Save the product first, then map it."
+msgstr ""
+
+#: includes/class-product-mapping-metabox.php:78
+msgid "Connect this store to TijaraQ to map products."
+msgstr ""
+
+#: includes/class-product-mapping-metabox.php:85
+msgid "Each variation is mapped in the Variations tab."
+msgstr ""
+
+#: includes/class-product-mapping-metabox.php:90
+msgid "This product type is not synced with TijaraQ."
+msgstr ""
+
+#. translators: 1: carrier, 2: tracking number
+#: includes/class-rest-endpoints.php:203
+#, php-format
+msgid "Shipped with %1$s. Tracking number: %2$s"
+msgstr ""
+
+#. translators: %s: tracking number
+#: includes/class-rest-endpoints.php:205
+#, php-format
+msgid "Shipped. Tracking number: %s"
+msgstr ""

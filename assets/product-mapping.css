@@ -1,0 +1,16 @@
+.ecomm-connector-mapping-box { margin: 4px 0; }
+.ecomm-connector-mapping-box p { margin: 6px 0; }
+.ecomm-connector-badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 11px; line-height: 18px; background: #f0f0f1; color: #50575e; }
+.ecomm-connector-badge.is-mapped { background: #edfaef; color: #00a32a; }
+.ecomm-connector-badge.is-suggested { background: #f0f6fc; color: #2271b1; }
+.ecomm-connector-badge.is-unmapped { background: #fcf9e8; color: #996800; }
+.ecomm-connector-badge.is-ignored { background: #f0f0f1; color: #646970; }
+.ecomm-connector-search-results { margin: 6px 0; max-height: 260px; overflow-y: auto; }
+.ecomm-connector-result { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #f0f0f1; }
+.ecomm-connector-error { color: #d63638; }
+.ecomm-connector-variation-row .ecomm-connector-mapping-box { padding: 8px; border: 1px solid #dcdcde; border-radius: 4px; background: #fff; }
+.ecomm-connector-status { display: inline-block; padding: 0 8px; border-radius: 10px; font-size: 12px; line-height: 20px; }
+.ecomm-connector-status.is-synced { background: #edfaef; color: #00a32a; }
+.ecomm-connector-status.is-pending { background: #fcf9e8; color: #996800; }
+.ecomm-connector-status.is-failed { background: #fcf0f1; color: #d63638; }
+.ecomm-connector-status.is-not_found, .ecomm-connector-status.is-unknown { background: #f0f0f1; color: #646970; }
