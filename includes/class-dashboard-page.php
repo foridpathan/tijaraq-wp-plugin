@@ -224,11 +224,7 @@ class Ecomm_Connector_Dashboard_Page
         wp_nonce_field('ecomm_connector_save_settings', 'ecomm_connector_settings_nonce');
         echo '<table class="form-table"><tbody>';
 
-        echo '<tr><th><label for="tq-direction">' . esc_html__('Stock sync direction', 'tijaraq') . '</label></th><td><select id="tq-direction" name="sync_direction">';
-        foreach ([ 'two_way' => __('Two-way (stock changes in WooCommerce update TijaraQ)', 'tijaraq'), 'push_only' => __('TijaraQ to WooCommerce only', 'tijaraq') ] as $value => $label) {
-            printf('<option value="%s" %s>%s</option>', esc_attr($value), selected($settings['sync_direction'] ?? 'two_way', $value, false), esc_html($label));
-        }
-        echo '</select></td></tr>';
+        echo '<tr><th>' . esc_html__('Stock', 'tijaraq') . '</th><td><p>' . esc_html__('TijaraQ sends its stock numbers to this store. Change stock in TijaraQ: a number that is changed here is set back.', 'tijaraq') . '</p></td></tr>';
 
         echo '<tr><th><label for="tq-buffer">' . esc_html__('Safety buffer', 'tijaraq') . '</label></th><td><input id="tq-buffer" type="number" min="0" name="buffer_stock" value="' . esc_attr( (string) ( $settings['buffer_stock'] ?? 0 )) . '" class="small-text"> <p class="description">' . esc_html__('Units held back from WooCommerce to avoid overselling.', 'tijaraq') . '</p></td></tr>';
 
@@ -247,9 +243,8 @@ class Ecomm_Connector_Dashboard_Page
         }
         check_admin_referer('ecomm_connector_save_settings', 'ecomm_connector_settings_nonce');
 
-        $direction = isset($_POST['sync_direction']) ? sanitize_key(wp_unslash($_POST['sync_direction'])) : 'two_way';
         $result = Ecomm_Connector_Api_Client::request('POST', 'settings', [
-            'sync_direction' => in_array($direction, [ 'two_way', 'push_only' ], true) ? $direction : 'two_way',
+            'sync_direction' => 'push_only',
             'buffer_stock' => isset($_POST['buffer_stock']) ? absint($_POST['buffer_stock']) : 0,
             'auto_map' => !empty($_POST['auto_map']),
             'notify_sync_failures' => !empty($_POST['notify_sync_failures']),

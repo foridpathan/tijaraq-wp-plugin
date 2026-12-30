@@ -3,7 +3,7 @@
  * Plugin Name:          TijaraQ
  * Plugin URI:           https://tijaraq.com
  * Description:          Connects this WooCommerce store to TijaraQ - one place for your products, stock, orders and couriers across every channel. Events are delivered through Action Scheduler with retries.
- * Version:              0.3.0
+ * Version:              0.4.0
  * Requires at least:    6.4
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -19,7 +19,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('ECOMM_CONNECTOR_VERSION', '0.3.0');
+define('ECOMM_CONNECTOR_VERSION', '0.4.0');
 define('ECOMM_CONNECTOR_FILE', __FILE__);
 define('ECOMM_CONNECTOR_PATH', plugin_dir_path(__FILE__));
 // Action Scheduler group for every action this plugin schedules.

@@ -61,6 +61,27 @@ class WP_REST_Request
     }
 }
 
+class WP_REST_Response
+{
+    public $data;
+
+    public $status;
+
+    public function __construct($data = null, int $status = 200)
+    {
+        $this->data = $data;
+        $this->status = $status;
+    }
+}
+
+class WC_Product_Variable
+{
+    public function get_children()
+    {
+        return [];
+    }
+}
+
 class WP_Error
 {
     private $code;

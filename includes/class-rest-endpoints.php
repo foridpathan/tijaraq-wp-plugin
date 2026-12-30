@@ -138,12 +138,17 @@ class Ecomm_Connector_Rest_Endpoints
         if (!$product && $variant_id) {
             $product = wc_get_product($variant_id);
         }
-        if (!$product && $product_id) {
+        // A variation that is gone must not end up as the stock of its parent.
+        if (!$product && !$variant_id && $product_id) {
             $product = wc_get_product($product_id);
         }
 
         if (!$product) {
             return new \WP_REST_Response([ 'error' => 'product not found' ], 404);
+        }
+
+        if (get_option('woocommerce_manage_stock') === 'no') {
+            return new \WP_REST_Response([ 'error' => __('Stock management is switched off in WooCommerce > Settings > Products > Inventory.', 'tijaraq') ], 409);
         }
 
         // wc_update_product_stock() fires woocommerce_product_set_stock/
@@ -154,6 +159,17 @@ class Ecomm_Connector_Rest_Endpoints
         // from bouncing back out again.
         // Applied without reporting it back to TijaraQ (it sent it).
         Ecomm_Connector_Event_Hooks::without_events(function () use ( $product, $quantity ) {
+            // Without its own "Manage stock" WooCommerce would ignore the
+            // number without saying so; a variation says 'parent' when it
+            // shares the number of the whole product.
+            if ($product->get_manage_stock() !== true) {
+                $product->set_manage_stock(true);
+                $product->set_stock_quantity($quantity);
+                $product->save();
+
+                return;
+            }
+
             wc_update_product_stock($product, $quantity, 'set');
         });
 
@@ -248,7 +264,8 @@ class Ecomm_Connector_Rest_Endpoints
     }
 
     /**
-     * Product-mapping ack. Body: {product_id}. Sets a plain post meta
+     * Product-mapping ack. Body: {product_id, variant_id, internal_*}, or
+     * {product_id, variant_id, unlinked: true} to take it back. Sets a plain post meta
      * flag directly via update_post_meta() rather than
      * $product->update_meta_data()->save() - the latter would fire
      * woocommerce_update_product again, looping this ack straight back
@@ -266,6 +283,23 @@ class Ecomm_Connector_Rest_Endpoints
 
         if (!wc_get_product($product_id)) {
             return new \WP_REST_Response([ 'error' => 'product not found' ], 404);
+        }
+
+        // A variation keeps its own link.
+        $variant_id = isset($params['variant_id']) ? absint($params['variant_id']) : 0;
+        if ($variant_id) {
+            if (get_post_type($variant_id) !== 'product_variation' || (int) wp_get_post_parent_id($variant_id) !== $product_id) {
+                return new \WP_REST_Response([ 'error' => 'variation not found' ], 404);
+            }
+            $product_id = $variant_id;
+        }
+
+        if (!empty($params['unlinked'])) {
+            foreach ([ '_ecomm_connector_synced', '_ecomm_connector_mapped_product_id', '_ecomm_connector_mapped_product_name', '_ecomm_connector_mapped_product_sku' ] as $key) {
+                delete_post_meta($product_id, $key);
+            }
+
+            return new \WP_REST_Response([ 'status' => 'ok' ], 200);
         }
 
         update_post_meta($product_id, '_ecomm_connector_synced', true);
@@ -289,7 +323,10 @@ class Ecomm_Connector_Rest_Endpoints
     }
 
     /**
-     * Reconciliation pull (Step 7 §1 step 1). Body: {skus: [...]}. Only
+     * Reconciliation pull (Step 7 §1 step 1). Body: {skus: [...], items:
+     * [{key, product_id, variant_id}]}. `items` finds products by their own
+     * ids, so one without a SKU is found too; its answer is a number, or
+     * null when WooCommerce does not count that product by itself. Only
      * SKUs that resolve to a real product come back - the Laravel side
      * treats a missing key as "couldn't confirm", not as zero stock, so
      * it skips rather than false-correcting on an unresolved SKU.
@@ -315,7 +352,18 @@ class Ecomm_Connector_Rest_Endpoints
             $stock[ $sku ] = (float) $product->get_stock_quantity();
         }
 
-        return new \WP_REST_Response([ 'stock' => $stock ], 200);
+        $items = [];
+        foreach (isset($params['items']) && is_array($params['items']) ? array_slice($params['items'], 0, 500) : [] as $item) {
+            $key = isset($item['key']) ? sanitize_text_field($item['key']) : '';
+            $id = !empty($item['variant_id']) ? absint($item['variant_id']) : absint($item['product_id'] ?? 0);
+            $product = $key !== '' && $id ? wc_get_product($id) : false;
+            if ($product) {
+                $items[ $key ] = $product->get_manage_stock() === true ? (float) $product->get_stock_quantity() : null;
+            }
+        }
+
+        // Objects, also when they are empty.
+        return new \WP_REST_Response([ 'stock' => (object) $stock, 'items' => (object) $items ], 200);
     }
 
     /**

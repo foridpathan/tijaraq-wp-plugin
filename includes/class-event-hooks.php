@@ -129,11 +129,12 @@ class Ecomm_Connector_Event_Hooks
             return;
         }
 
-        // TijaraQ marks mappings by product id; a deleted variation is
-        // reported with its parent so the product is re-read on next update.
+        // A deleted variation is reported with its parent. TijaraQ then
+        // forgets that variation only.
         $is_variation = $post_type === 'product_variation';
         self::dispatch('product.deleted', [
             'id' => $is_variation ? (int) wp_get_post_parent_id($post_id) : (int) $post_id,
+            'product_id' => $is_variation ? (int) wp_get_post_parent_id($post_id) : (int) $post_id,
             'variation_id' => $is_variation ? (int) $post_id : null,
         ]);
     }
@@ -223,7 +224,8 @@ class Ecomm_Connector_Event_Hooks
                     'label' => wc_get_formatted_variation($variation, true, false, false),
                     'price' => $variation->get_price(),
                     'stock_quantity' => $variation->get_stock_quantity(),
-                ];
+                    'options' => self::variation_options($variation, $product),
+                ] + self::product_details($variation);
             }
         }
 
@@ -238,9 +240,77 @@ class Ecomm_Connector_Event_Hooks
             'type' => $type,
             'status' => $product->get_status(),
             'barcode' => (string) $product->get_meta('_global_unique_id'),
-            'image' => $image_id ? wp_get_attachment_image_url($image_id, 'thumbnail') : null,
+            'image' => $image_id ? wp_get_attachment_image_url($image_id, 'medium_large') : null,
+            'description' => $product->get_description() !== '' ? $product->get_description() : $product->get_short_description(),
+            'category' => self::category_name($product->get_id()),
+            'brand' => self::first_term($product->get_id(), 'product_brand'),
             'variations' => $variations,
+        ] + self::product_details($product);
+    }
+
+    /**
+     * What TijaraQ needs to make a product out of this one.
+     *
+     * `manage_stock` is true, false, or 'parent' for a variation that
+     * shares the number of the whole product: then stock_quantity is not
+     * the number of this variation.
+     */
+    private static function product_details( $product ): array
+    {
+        $weight = $product->get_weight();
+
+        return [
+            'manage_stock' => $product->get_manage_stock(),
+            'regular_price' => $product->get_regular_price(),
+            'weight_grams' => is_numeric($weight) ? (int) round(wc_get_weight( (float) $weight, 'g')) : null,
+            'cost' => self::cost($product),
         ];
+    }
+
+    /** WooCommerce's own cost of goods, or the one of the two common plugins for it. */
+    private static function cost( $product ): ?string
+    {
+        $cost = method_exists($product, 'get_cogs_value') ? $product->get_cogs_value() : null;
+        foreach ([ '_wc_cog_cost', '_alg_wc_cog_cost' ] as $key) {
+            if (!is_numeric($cost)) {
+                $cost = $product->get_meta($key);
+            }
+        }
+
+        return is_numeric($cost) && $cost > 0 ? (string) $cost : null;
+    }
+
+    /** [{name: "Size", value: "M"}], with the names customers see. */
+    private static function variation_options( $variation, $product ): array
+    {
+        $options = [];
+        foreach ($variation->get_attributes() as $name => $value) {
+            $term = $value !== '' && taxonomy_exists($name) ? get_term_by('slug', $value, $name) : false;
+            $options[] = [
+                'name' => wc_attribute_label($name, $product),
+                'value' => $term ? $term->name : $value,
+            ];
+        }
+
+        return $options;
+    }
+
+    /** The first category that is not the default "Uncategorized" one. */
+    private static function category_name( int $product_id ): ?string
+    {
+        return self::first_term($product_id, 'product_cat', (int) get_option('default_product_cat', 0));
+    }
+
+    private static function first_term( int $product_id, string $taxonomy, int $except = 0 ): ?string
+    {
+        $terms = taxonomy_exists($taxonomy) ? get_the_terms($product_id, $taxonomy) : false;
+        foreach (is_array($terms) ? $terms : [] as $term) {
+            if ( (int) $term->term_id !== $except) {
+                return html_entity_decode($term->name, ENT_QUOTES, 'UTF-8');
+            }
+        }
+
+        return null;
     }
 
     public static function on_new_order( $order_id ): void
@@ -316,11 +386,12 @@ class Ecomm_Connector_Event_Hooks
                 'name' => $item->get_name(),
                 'image' => $image_id ? wp_get_attachment_image_url($image_id, 'thumbnail') : null,
                 'quantity' => $quantity,
-                'unit_price' => $quantity > 0 ? round($item->get_total() / $quantity, 2) : 0,
+                'unit_price' => $quantity > 0 ? round($item->get_total() / $quantity, 6) : 0,
             ];
         }
 
         $date_created = $order->get_date_created();
+        $date_paid = $order->get_date_paid();
 
         // WooCommerce's own get_address() already returns exactly the
         // shape (first_name/last_name/company/address_1/address_2/city/
@@ -341,6 +412,10 @@ class Ecomm_Connector_Event_Hooks
             'shipping_address' => $shipping_address,
             'billing_address' => $billing_address,
             'payment_method' => $order->get_payment_method_title() ?: $order->get_payment_method(),
+            'payment_method_id' => $order->get_payment_method(),
+            // Empty for cash on delivery until the order is completed.
+            'date_paid' => $date_paid ? $date_paid->date('c') : null,
+            'customer_note' => $order->get_customer_note(),
             'total' => $order->get_total(),
             'subtotal' => $order->get_subtotal(),
             'shipping_total' => $order->get_shipping_total(),

@@ -42,6 +42,10 @@ abstract class TijaraQ_TestCase extends TestCase
             return sprintf('%04x%04x-%04x-4%03x-%04x-%04x%04x%04x', mt_rand(0, 0xFFFF), mt_rand(0, 0xFFFF), mt_rand(0, 0xFFFF), mt_rand(0, 0xFFF), mt_rand(0x8000, 0xBFFF), mt_rand(0, 0xFFFF), mt_rand(0, 0xFFFF), mt_rand(0, 0xFFFF));
         });
         Functions\when('__')->returnArg(1);
+        Functions\when('sanitize_text_field')->returnArg(1);
+        Functions\when('absint')->alias(function ($value) {
+            return abs((int) $value);
+        });
         Functions\when('apply_filters')->returnArg(2);
     }
 
