@@ -1,12 +1,12 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the TijaraQ package.
+# This file is distributed under the same license as the Tijaraq package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: TijaraQ\n"
+"Project-Id-Version: Tijaraq\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-28 17:22+0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -18,12 +18,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: tijaraq.php:66
-msgid "TijaraQ requires WooCommerce to be installed and active."
+msgid "Tijaraq requires WooCommerce to be installed and active."
 msgstr ""
 
 #: tijaraq.php:77
 msgid ""
-"TijaraQ requires Action Scheduler, which ships with WooCommerce - it appears "
+"Tijaraq requires Action Scheduler, which ships with WooCommerce - it appears "
 "unavailable."
 msgstr ""
 
@@ -44,17 +44,17 @@ msgid "This event cannot be retried."
 msgstr ""
 
 #: includes/class-api-client.php:25
-msgid "This store is not connected to TijaraQ."
+msgid "This store is not connected to Tijaraq."
 msgstr ""
 
 #. translators: %d: HTTP status code
 #: includes/class-api-client.php:57
 #, php-format
-msgid "TijaraQ request failed (HTTP %d)."
+msgid "Tijaraq request failed (HTTP %d)."
 msgstr ""
 
 #: includes/class-connect-page.php:36 includes/class-connect-page.php:87
-msgid "Connect to TijaraQ"
+msgid "Connect to Tijaraq"
 msgstr ""
 
 #: includes/class-connect-page.php:37 includes/class-dashboard-page.php:26
@@ -62,7 +62,7 @@ msgstr ""
 #: includes/class-order-status.php:63
 #: includes/class-product-mapping-metabox.php:26
 #: includes/class-product-mapping-metabox.php:105
-msgid "TijaraQ"
+msgid "Tijaraq"
 msgstr ""
 
 #: includes/class-connect-page.php:73 includes/class-connect-page.php:110
@@ -71,12 +71,12 @@ msgstr ""
 
 #: includes/class-connect-page.php:80
 msgid ""
-"Missing or invalid connection request. Start the connection from TijaraQ, "
+"Missing or invalid connection request. Start the connection from Tijaraq, "
 "not from this page."
 msgstr ""
 
 #: includes/class-connect-page.php:84
-msgid "This connection request does not come from TijaraQ and was blocked."
+msgid "This connection request does not come from Tijaraq and was blocked."
 msgstr ""
 
 #. translators: %s: platform host name
@@ -100,13 +100,13 @@ msgid "Missing or invalid connection request."
 msgstr ""
 
 #: includes/class-connect-page.php:137
-msgid "Could not reach TijaraQ: "
+msgid "Could not reach Tijaraq: "
 msgstr ""
 
 #: includes/class-connect-page.php:145
 msgid ""
-"TijaraQ rejected the connection. The connect link may have expired - start "
-"again from TijaraQ."
+"Tijaraq rejected the connection. The connect link may have expired - start "
+"again from Tijaraq."
 msgstr ""
 
 #: includes/class-connect-page.php:164 includes/class-dashboard-page.php:242
@@ -143,11 +143,11 @@ msgid "You do not have permission to view this page."
 msgstr ""
 
 #: includes/class-dashboard-page.php:67
-msgid "Store connected to TijaraQ."
+msgid "Store connected to Tijaraq."
 msgstr ""
 
 #: includes/class-dashboard-page.php:68
-msgid "Store disconnected from TijaraQ."
+msgid "Store disconnected from Tijaraq."
 msgstr ""
 
 #: includes/class-dashboard-page.php:69
@@ -179,12 +179,12 @@ msgid "Connected at"
 msgstr ""
 
 #: includes/class-dashboard-page.php:117
-msgid "TijaraQ host"
+msgid "Tijaraq host"
 msgstr ""
 
 #: includes/class-dashboard-page.php:121
 msgid ""
-"Start the connection from TijaraQ: Sales channels › Connect store › "
+"Start the connection from Tijaraq: Sales channels › Connect store › "
 "WooCommerce."
 msgstr ""
 
@@ -194,8 +194,8 @@ msgstr ""
 
 #: includes/class-dashboard-page.php:133
 msgid ""
-"Disconnect this store from TijaraQ? Stock and orders stop syncing until you "
-"reconnect from TijaraQ."
+"Disconnect this store from Tijaraq? Stock and orders stop syncing until you "
+"reconnect from Tijaraq."
 msgstr ""
 
 #: includes/class-dashboard-page.php:136
@@ -259,7 +259,7 @@ msgid "Retry"
 msgstr ""
 
 #: includes/class-dashboard-page.php:209
-msgid "Connect this store to TijaraQ first."
+msgid "Connect this store to Tijaraq first."
 msgstr ""
 
 #: includes/class-dashboard-page.php:227
@@ -268,7 +268,7 @@ msgstr ""
 
 #: includes/class-dashboard-page.php:227
 msgid ""
-"TijaraQ sends its stock numbers to this store. Change stock in TijaraQ: a "
+"Tijaraq sends its stock numbers to this store. Change stock in Tijaraq: a "
 "number that is changed here is set back."
 msgstr ""
 
@@ -293,7 +293,7 @@ msgid "Notifications"
 msgstr ""
 
 #: includes/class-dashboard-page.php:232
-msgid "Notify me in TijaraQ when a sync fails"
+msgid "Notify me in Tijaraq when a sync fails"
 msgstr ""
 
 #: includes/class-dashboard-page.php:235
@@ -359,21 +359,21 @@ msgid "Failed deliveries (stored)"
 msgstr ""
 
 #: includes/class-dashboard-page.php:276
-msgid "Round trip to TijaraQ"
+msgid "Round trip to Tijaraq"
 msgstr ""
 
 #: includes/class-dashboard-page.php:276
 msgid "OK"
 msgstr ""
 
-#. translators: %s: TijaraQ order number
+#. translators: %s: Tijaraq order number
 #: includes/class-order-status.php:80
 #, php-format
-msgid "TijaraQ order #%s"
+msgid "Tijaraq order #%s"
 msgstr ""
 
 #: includes/class-order-status.php:86
-msgid "Open in TijaraQ"
+msgid "Open in Tijaraq"
 msgstr ""
 
 #: includes/class-order-status.php:89
@@ -410,11 +410,11 @@ msgid "Loading..."
 msgstr ""
 
 #: includes/class-product-mapping-metabox.php:50
-msgid "Could not load the TijaraQ mapping."
+msgid "Could not load the Tijaraq mapping."
 msgstr ""
 
 #: includes/class-product-mapping-metabox.php:51
-msgid "Search TijaraQ by name, SKU or barcode"
+msgid "Search Tijaraq by name, SKU or barcode"
 msgstr ""
 
 #: includes/class-product-mapping-metabox.php:52
@@ -422,7 +422,7 @@ msgid "Searching..."
 msgstr ""
 
 #: includes/class-product-mapping-metabox.php:53
-msgid "No TijaraQ products found."
+msgid "No Tijaraq products found."
 msgstr ""
 
 #: includes/class-product-mapping-metabox.php:54
@@ -466,7 +466,7 @@ msgid "Ignore"
 msgstr ""
 
 #: includes/class-product-mapping-metabox.php:64
-msgid "Find TijaraQ product"
+msgid "Find Tijaraq product"
 msgstr ""
 
 #. translators: %s: match percentage
@@ -486,7 +486,7 @@ msgid "Save the product first, then map it."
 msgstr ""
 
 #: includes/class-product-mapping-metabox.php:78
-msgid "Connect this store to TijaraQ to map products."
+msgid "Connect this store to Tijaraq to map products."
 msgstr ""
 
 #: includes/class-product-mapping-metabox.php:85
@@ -494,7 +494,7 @@ msgid "Each variation is mapped in the Variations tab."
 msgstr ""
 
 #: includes/class-product-mapping-metabox.php:90
-msgid "This product type is not synced with TijaraQ."
+msgid "This product type is not synced with Tijaraq."
 msgstr ""
 
 #: includes/class-rest-endpoints.php:151

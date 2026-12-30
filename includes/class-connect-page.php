@@ -7,8 +7,8 @@ if (!defined('ABSPATH')) {
 /**
  * Connect handshake, disconnect, and storage of the shared secret.
  *
- * The connect link comes from TijaraQ (token + callback_url). The
- * callback host is pinned to the TijaraQ platform host, so a crafted link
+ * The connect link comes from Tijaraq (token + callback_url). The
+ * callback host is pinned to the Tijaraq platform host, so a crafted link
  * can't make an admin hand a fresh secret (and every future store event)
  * to someone else's server.
  */
@@ -30,11 +30,11 @@ class Ecomm_Connector_Connect_Page
 
     public static function register_menu(): void
     {
-        // Hidden page: only reachable from the connect link TijaraQ builds.
+        // Hidden page: only reachable from the connect link Tijaraq builds.
         add_submenu_page(
             '',
-            __('Connect to TijaraQ', 'tijaraq'),
-            __('TijaraQ', 'tijaraq'),
+            __('Connect to Tijaraq', 'tijaraq'),
+            __('Tijaraq', 'tijaraq'),
             'manage_woocommerce',
             'ecomm-connector-connect',
             [ __CLASS__, 'render_connect_page' ]
@@ -77,14 +77,14 @@ class Ecomm_Connector_Connect_Page
         $callback_url = isset($_GET['callback_url']) ? esc_url_raw(wp_unslash($_GET['callback_url'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only: shown for confirmation; the POST that acts on it is nonce-checked.
 
         if ($token === '' || $callback_url === '') {
-            wp_die(esc_html__('Missing or invalid connection request. Start the connection from TijaraQ, not from this page.', 'tijaraq'));
+            wp_die(esc_html__('Missing or invalid connection request. Start the connection from Tijaraq, not from this page.', 'tijaraq'));
         }
 
         if (!self::is_allowed_platform_url($callback_url)) {
-            wp_die(esc_html__('This connection request does not come from TijaraQ and was blocked.', 'tijaraq'));
+            wp_die(esc_html__('This connection request does not come from Tijaraq and was blocked.', 'tijaraq'));
         }
 
-        echo '<div class="wrap"><h1>' . esc_html__('Connect to TijaraQ', 'tijaraq') . '</h1>';
+        echo '<div class="wrap"><h1>' . esc_html__('Connect to Tijaraq', 'tijaraq') . '</h1>';
         echo '<p>' . sprintf(
             /* translators: %s: platform host name */
             esc_html__('This store will send its products, stock and orders to %s.', 'tijaraq'),
@@ -134,7 +134,7 @@ class Ecomm_Connector_Connect_Page
         ]);
 
         if (is_wp_error($response)) {
-            wp_die(esc_html__('Could not reach TijaraQ: ', 'tijaraq') . esc_html($response->get_error_message()));
+            wp_die(esc_html__('Could not reach Tijaraq: ', 'tijaraq') . esc_html($response->get_error_message()));
         }
 
         $status = wp_remote_retrieve_response_code($response);
@@ -142,7 +142,7 @@ class Ecomm_Connector_Connect_Page
         $webhook_url = is_array($body) && !empty($body['webhook_url']) ? esc_url_raw($body['webhook_url']) : '';
 
         if ($status < 200 || $status >= 300 || $webhook_url === '' || !self::is_allowed_platform_url($webhook_url)) {
-            wp_die(esc_html__('TijaraQ rejected the connection. The connect link may have expired - start again from TijaraQ.', 'tijaraq'));
+            wp_die(esc_html__('Tijaraq rejected the connection. The connect link may have expired - start again from Tijaraq.', 'tijaraq'));
         }
 
         self::store_secret($secret);
@@ -166,7 +166,7 @@ class Ecomm_Connector_Connect_Page
 
         check_admin_referer('ecomm_connector_disconnect', 'ecomm_connector_disconnect_nonce');
 
-        // Tell TijaraQ first (signed, best effort), then forget the secret.
+        // Tell Tijaraq first (signed, best effort), then forget the secret.
         Ecomm_Connector_Api_Client::request('POST', 'disconnect', []);
         self::forget_connection();
 

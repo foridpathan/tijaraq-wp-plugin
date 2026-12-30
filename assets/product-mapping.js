@@ -1,7 +1,7 @@
 /* global EcommConnectorMapping, jQuery */
 /**
- * TijaraQ mapping boxes (product side box + one per variation row).
- * State comes live from TijaraQ via admin-ajax; every string comes from
+ * Tijaraq mapping boxes (product side box + one per variation row).
+ * State comes live from Tijaraq via admin-ajax; every string comes from
  * EcommConnectorMapping.i18n (translatable in PHP).
  */
 (function ($) {

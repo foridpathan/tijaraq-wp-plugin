@@ -1,6 +1,6 @@
 {
     "name": "tijaraq/woocommerce-plugin",
-    "description": "TijaraQ connector for WooCommerce (development tooling only - the plugin itself has no runtime Composer dependencies).",
+    "description": "Tijaraq connector for WooCommerce (development tooling only - the plugin itself has no runtime Composer dependencies).",
     "type": "wordpress-plugin",
     "license": "MIT",
     "require": {
@@ -25,6 +25,6 @@
         "lint": "phpcs",
         "lint:fix": "phpcbf",
         "test": "phpunit",
-        "make-pot": "xgettext --language=PHP --from-code=UTF-8 --add-comments=translators: --keyword=__:1 --keyword=_e:1 --keyword=esc_html__:1 --keyword=esc_html_e:1 --keyword=esc_attr__:1 --keyword=esc_attr_e:1 --keyword=_x:1,2c --keyword=_n:1,2 --package-name=TijaraQ -o languages/tijaraq.pot tijaraq.php includes/*.php"
+        "make-pot": "xgettext --language=PHP --from-code=UTF-8 --add-comments=translators: --keyword=__:1 --keyword=_e:1 --keyword=esc_html__:1 --keyword=esc_html_e:1 --keyword=esc_attr__:1 --keyword=esc_attr_e:1 --keyword=_x:1,2c --keyword=_n:1,2 --package-name=Tijaraq -o languages/tijaraq.pot tijaraq.php includes/*.php"
     }
 }

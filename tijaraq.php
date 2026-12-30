@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name:          TijaraQ
+ * Plugin Name:          Tijaraq
  * Plugin URI:           https://tijaraq.com
- * Description:          Connects this WooCommerce store to TijaraQ - one place for your products, stock, orders and couriers across every channel. Events are delivered through Action Scheduler with retries.
+ * Description:          Connects this WooCommerce store to Tijaraq - one place for your products, stock, orders and couriers across every channel. Events are delivered through Action Scheduler with retries.
  * Version:              0.4.0
  * Requires at least:    6.4
  * Requires PHP:         7.4
@@ -63,7 +63,7 @@ add_action('plugins_loaded', function () {
     if (!class_exists('WooCommerce')) {
         add_action('admin_notices', function () {
             echo '<div class="notice notice-error"><p>' .
-                esc_html__('TijaraQ requires WooCommerce to be installed and active.', 'tijaraq') .
+                esc_html__('Tijaraq requires WooCommerce to be installed and active.', 'tijaraq') .
                 '</p></div>';
         });
         return;
@@ -74,7 +74,7 @@ add_action('plugins_loaded', function () {
     if (!function_exists('as_enqueue_async_action')) {
         add_action('admin_notices', function () {
             echo '<div class="notice notice-error"><p>' .
-                esc_html__('TijaraQ requires Action Scheduler, which ships with WooCommerce - it appears unavailable.', 'tijaraq') .
+                esc_html__('Tijaraq requires Action Scheduler, which ships with WooCommerce - it appears unavailable.', 'tijaraq') .
                 '</p></div>';
         });
         return;

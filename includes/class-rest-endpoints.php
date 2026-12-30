@@ -157,7 +157,7 @@ class Ecomm_Connector_Rest_Endpoints
         // quantity back to Laravel, where the last_pushed_stock echo
         // guard (spec §5) recognizes it as our own write and stops it
         // from bouncing back out again.
-        // Applied without reporting it back to TijaraQ (it sent it).
+        // Applied without reporting it back to Tijaraq (it sent it).
         Ecomm_Connector_Event_Hooks::without_events(function () use ( $product, $quantity ) {
             // Without its own "Manage stock" WooCommerce would ignore the
             // number without saying so; a variation says 'parent' when it

@@ -7,7 +7,7 @@ if (! defined('ABSPATH')) {
 }
 
 /**
- * TijaraQ sync status on the WooCommerce orders list (column) and order
+ * Tijaraq sync status on the WooCommerce orders list (column) and order
  * edit screen (meta box, with retry). Works with both HPOS order tables
  * and legacy post-based orders. Statuses are fetched in one signed batch
  * call per list page and cached briefly.
@@ -34,7 +34,7 @@ class Ecomm_Connector_Order_Status
 
     public static function add_column( array $columns ): array
     {
-        $columns['tijaraq_sync'] = __('TijaraQ', 'tijaraq');
+        $columns['tijaraq_sync'] = __('Tijaraq', 'tijaraq');
 
         return $columns;
     }
@@ -60,7 +60,7 @@ class Ecomm_Connector_Order_Status
             ? wc_get_page_screen_id('shop-order')
             : 'shop_order';
 
-        add_meta_box('ecomm-connector-order-sync', __('TijaraQ', 'tijaraq'), [ __CLASS__, 'render_meta_box' ], $screen, 'side', 'default');
+        add_meta_box('ecomm-connector-order-sync', __('Tijaraq', 'tijaraq'), [ __CLASS__, 'render_meta_box' ], $screen, 'side', 'default');
     }
 
     public static function render_meta_box( $post_or_order ): void
@@ -76,14 +76,14 @@ class Ecomm_Connector_Order_Status
         echo '</p>';
 
         if (! empty($status['number'])) {
-            /* translators: %s: TijaraQ order number */
-            echo '<p>' . esc_html(sprintf(__('TijaraQ order #%s', 'tijaraq'), $status['number'])) . '</p>';
+            /* translators: %s: Tijaraq order number */
+            echo '<p>' . esc_html(sprintf(__('Tijaraq order #%s', 'tijaraq'), $status['number'])) . '</p>';
         }
         if (! empty($status['reason'])) {
             echo '<p class="description">' . esc_html($status['reason']) . '</p>';
         }
         if (! empty($status['url'])) {
-            echo '<p><a href="' . esc_url($status['url']) . '" target="_blank" rel="noopener">' . esc_html__('Open in TijaraQ', 'tijaraq') . '</a></p>';
+            echo '<p><a href="' . esc_url($status['url']) . '" target="_blank" rel="noopener">' . esc_html__('Open in Tijaraq', 'tijaraq') . '</a></p>';
         }
         if (in_array($status['status'], [ 'failed', 'synced', 'not_found' ], true)) {
             echo '<button type="button" class="button ecomm-connector-retry-order" data-order-id="' . esc_attr( (string) $order->get_id()) . '">' . esc_html__('Retry sync', 'tijaraq') . '</button>';

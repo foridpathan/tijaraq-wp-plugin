@@ -4,7 +4,7 @@ require_once __DIR__.'/TestCase.php';
 
 use Brain\Monkey\Functions;
 
-class PluginBehaviourTest extends TijaraQ_TestCase
+class PluginBehaviourTest extends Tijaraq_TestCase
 {
     public function test_every_rest_route_except_status_requires_a_signature(): void
     {

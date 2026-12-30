@@ -5,8 +5,8 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Top-level "TijaraQ" admin page: Connection, Sync log (filter + retry),
- * Settings (stored on TijaraQ, per connection) and Health check.
+ * Top-level "Tijaraq" admin page: Connection, Sync log (filter + retry),
+ * Settings (stored on Tijaraq, per connection) and Health check.
  */
 class Ecomm_Connector_Dashboard_Page
 {
@@ -23,7 +23,7 @@ class Ecomm_Connector_Dashboard_Page
 
     public static function register_menu(): void
     {
-        add_menu_page(__('TijaraQ', 'tijaraq'), __('TijaraQ', 'tijaraq'), 'manage_woocommerce', self::SLUG, [ __CLASS__, 'render' ], 'dashicons-randomize', 56);
+        add_menu_page(__('Tijaraq', 'tijaraq'), __('Tijaraq', 'tijaraq'), 'manage_woocommerce', self::SLUG, [ __CLASS__, 'render' ], 'dashicons-randomize', 56);
     }
 
     public static function enqueue( $hook ): void
@@ -61,11 +61,11 @@ class Ecomm_Connector_Dashboard_Page
         $tab = isset($_GET['tab']) ? sanitize_key(wp_unslash($_GET['tab'])) : 'connection';
         $tab = array_key_exists($tab, self::tabs()) ? $tab : 'connection';
 
-        echo '<div class="wrap"><h1>' . esc_html__('TijaraQ', 'tijaraq') . '</h1>';
+        echo '<div class="wrap"><h1>' . esc_html__('Tijaraq', 'tijaraq') . '</h1>';
 
         $notices = [
-            'connected' => __('Store connected to TijaraQ.', 'tijaraq'),
-            'disconnected' => __('Store disconnected from TijaraQ.', 'tijaraq'),
+            'connected' => __('Store connected to Tijaraq.', 'tijaraq'),
+            'disconnected' => __('Store disconnected from Tijaraq.', 'tijaraq'),
             'resynced' => __('Connection check sent - see the sync log shortly.', 'tijaraq'),
             'saved' => __('Settings saved.', 'tijaraq'),
         ];
@@ -114,11 +114,11 @@ class Ecomm_Connector_Dashboard_Page
         echo '</td></tr>';
         echo '<tr><th>' . esc_html__('Site URL', 'tijaraq') . '</th><td>' . esc_html(home_url()) . '</td></tr>';
         echo '<tr><th>' . esc_html__('Connected at', 'tijaraq') . '</th><td>' . esc_html( (string) get_option(Ecomm_Connector_Connect_Page::OPTION_CONNECTED_AT, '-')) . '</td></tr>';
-        echo '<tr><th>' . esc_html__('TijaraQ host', 'tijaraq') . '</th><td>' . esc_html(implode(', ', Ecomm_Connector_Connect_Page::allowed_hosts())) . '</td></tr>';
+        echo '<tr><th>' . esc_html__('Tijaraq host', 'tijaraq') . '</th><td>' . esc_html(implode(', ', Ecomm_Connector_Connect_Page::allowed_hosts())) . '</td></tr>';
         echo '</tbody></table>';
 
         if (!$connected) {
-            echo '<p>' . esc_html__('Start the connection from TijaraQ: Sales channels › Connect store › WooCommerce.', 'tijaraq') . '</p>';
+            echo '<p>' . esc_html__('Start the connection from Tijaraq: Sales channels › Connect store › WooCommerce.', 'tijaraq') . '</p>';
 
             return;
         }
@@ -130,7 +130,7 @@ class Ecomm_Connector_Dashboard_Page
         submit_button(__('Run connection check', 'tijaraq'), 'secondary', 'submit', false);
         echo '</form>';
 
-        echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" onsubmit="return confirm(\'' . esc_js(__('Disconnect this store from TijaraQ? Stock and orders stop syncing until you reconnect from TijaraQ.', 'tijaraq')) . '\');">';
+        echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" onsubmit="return confirm(\'' . esc_js(__('Disconnect this store from Tijaraq? Stock and orders stop syncing until you reconnect from Tijaraq.', 'tijaraq')) . '\');">';
         echo '<input type="hidden" name="action" value="ecomm_connector_disconnect">';
         wp_nonce_field('ecomm_connector_disconnect', 'ecomm_connector_disconnect_nonce');
         submit_button(__('Disconnect', 'tijaraq'), 'delete', 'submit', false);
@@ -206,7 +206,7 @@ class Ecomm_Connector_Dashboard_Page
     private static function render_settings(): void
     {
         if (!Ecomm_Connector_Connect_Page::is_connected()) {
-            echo '<p>' . esc_html__('Connect this store to TijaraQ first.', 'tijaraq') . '</p>';
+            echo '<p>' . esc_html__('Connect this store to Tijaraq first.', 'tijaraq') . '</p>';
 
             return;
         }
@@ -224,12 +224,12 @@ class Ecomm_Connector_Dashboard_Page
         wp_nonce_field('ecomm_connector_save_settings', 'ecomm_connector_settings_nonce');
         echo '<table class="form-table"><tbody>';
 
-        echo '<tr><th>' . esc_html__('Stock', 'tijaraq') . '</th><td><p>' . esc_html__('TijaraQ sends its stock numbers to this store. Change stock in TijaraQ: a number that is changed here is set back.', 'tijaraq') . '</p></td></tr>';
+        echo '<tr><th>' . esc_html__('Stock', 'tijaraq') . '</th><td><p>' . esc_html__('Tijaraq sends its stock numbers to this store. Change stock in Tijaraq: a number that is changed here is set back.', 'tijaraq') . '</p></td></tr>';
 
         echo '<tr><th><label for="tq-buffer">' . esc_html__('Safety buffer', 'tijaraq') . '</label></th><td><input id="tq-buffer" type="number" min="0" name="buffer_stock" value="' . esc_attr( (string) ( $settings['buffer_stock'] ?? 0 )) . '" class="small-text"> <p class="description">' . esc_html__('Units held back from WooCommerce to avoid overselling.', 'tijaraq') . '</p></td></tr>';
 
         echo '<tr><th>' . esc_html__('Mapping', 'tijaraq') . '</th><td><label><input type="checkbox" name="auto_map" value="1" ' . checked(!empty($settings['auto_map']), true, false) . '> ' . esc_html__('Map products automatically when SKU or barcode match exactly', 'tijaraq') . '</label></td></tr>';
-        echo '<tr><th>' . esc_html__('Notifications', 'tijaraq') . '</th><td><label><input type="checkbox" name="notify_sync_failures" value="1" ' . checked(!empty($settings['notify_sync_failures']), true, false) . '> ' . esc_html__('Notify me in TijaraQ when a sync fails', 'tijaraq') . '</label></td></tr>';
+        echo '<tr><th>' . esc_html__('Notifications', 'tijaraq') . '</th><td><label><input type="checkbox" name="notify_sync_failures" value="1" ' . checked(!empty($settings['notify_sync_failures']), true, false) . '> ' . esc_html__('Notify me in Tijaraq when a sync fails', 'tijaraq') . '</label></td></tr>';
 
         echo '</tbody></table>';
         submit_button(__('Save settings', 'tijaraq'));
@@ -273,7 +273,7 @@ class Ecomm_Connector_Dashboard_Page
             [ __('WP-Cron', 'tijaraq'), defined('DISABLE_WP_CRON') && DISABLE_WP_CRON ? __('Disabled (needs a server cron)', 'tijaraq') : __('Enabled', 'tijaraq'), true ],
             [ __('Last event delivered', 'tijaraq'), $last_ok ?: __('Never', 'tijaraq'), (bool) $last_ok ],
             [ __('Failed deliveries (stored)', 'tijaraq'), (string) Ecomm_Connector_Event_Log::count_by_status('failed'), Ecomm_Connector_Event_Log::count_by_status('failed') === 0 ],
-            [ __('Round trip to TijaraQ', 'tijaraq'), $ping === null ? __('Not connected', 'tijaraq') : ( is_wp_error($ping) ? $ping->get_error_message() : __('OK', 'tijaraq') ), $ping !== null && !is_wp_error($ping) ],
+            [ __('Round trip to Tijaraq', 'tijaraq'), $ping === null ? __('Not connected', 'tijaraq') : ( is_wp_error($ping) ? $ping->get_error_message() : __('OK', 'tijaraq') ), $ping !== null && !is_wp_error($ping) ],
         ];
 
         echo '<table class="widefat striped"><tbody>';

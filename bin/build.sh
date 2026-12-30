@@ -1,6 +1,6 @@
 #!/bin/sh
 # Builds the plugin zip merchants install. Usage: bin/build.sh [target.zip] [host]
-# With a host (staging, a tunnel) the zip is for testing: it connects to that TijaraQ only. Never give it to merchants.
+# With a host (staging, a tunnel) the zip is for testing: it connects to that Tijaraq only. Never give it to merchants.
 # The folder inside the zip is always tijaraq/, so updates replace the old version.
 set -e
 here=$(cd "$(dirname "$0")/.." && pwd)
@@ -17,7 +17,7 @@ if [ -n "$host" ]; then
     main="$work/tijaraq/tijaraq.php"
     sed -e "s/^define('ECOMM_CONNECTOR_FILE'.*/&\\
 defined('TIJARAQ_PLATFORM_HOST') || define('TIJARAQ_PLATFORM_HOST', '$host');/" \
-        -e "s/^ \* Plugin Name:          TijaraQ$/ * Plugin Name:          TijaraQ (test: $host)/" "$main" > "$main.new"
+        -e "s/^ \* Plugin Name:          Tijaraq$/ * Plugin Name:          Tijaraq (test: $host)/" "$main" > "$main.new"
     mv "$main.new" "$main"
     grep -q "'$host');" "$main" || { echo "The host could not be written into the plugin." >&2; exit 1; }
 fi

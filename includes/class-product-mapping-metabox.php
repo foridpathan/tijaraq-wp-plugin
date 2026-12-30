@@ -5,8 +5,8 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * "TijaraQ" box on the product edit screen (simple products) and one per
- * variation row. The state is read live from TijaraQ (the same mapping
+ * "Tijaraq" box on the product edit screen (simple products) and one per
+ * variation row. The state is read live from Tijaraq (the same mapping
  * table and matcher the Shopify app uses): Mapped / Suggested (confirm or
  * reject) / Unmapped (search and map) / Ignored. All calls go through the
  * signed admin-ajax bridge (Ecomm_Connector_Ajax_Handlers); the browser
@@ -23,7 +23,7 @@ class Ecomm_Connector_Product_Mapping_Metabox
 
     public static function register(): void
     {
-        add_meta_box('ecomm-connector-mapping', __('TijaraQ', 'tijaraq'), [ __CLASS__, 'render' ], 'product', 'side', 'default');
+        add_meta_box('ecomm-connector-mapping', __('Tijaraq', 'tijaraq'), [ __CLASS__, 'render' ], 'product', 'side', 'default');
     }
 
     public static function enqueue_assets( $hook ): void
@@ -47,10 +47,10 @@ class Ecomm_Connector_Product_Mapping_Metabox
             'connected' => Ecomm_Connector_Connect_Page::is_connected(),
             'i18n' => [
                 'loading' => __('Loading...', 'tijaraq'),
-                'loadError' => __('Could not load the TijaraQ mapping.', 'tijaraq'),
-                'searchPlaceholder' => __('Search TijaraQ by name, SKU or barcode', 'tijaraq'),
+                'loadError' => __('Could not load the Tijaraq mapping.', 'tijaraq'),
+                'searchPlaceholder' => __('Search Tijaraq by name, SKU or barcode', 'tijaraq'),
                 'searching' => __('Searching...', 'tijaraq'),
-                'noResults' => __('No TijaraQ products found.', 'tijaraq'),
+                'noResults' => __('No Tijaraq products found.', 'tijaraq'),
                 'failed' => __('Something went wrong - try again.', 'tijaraq'),
                 'map' => __('Map', 'tijaraq'),
                 'mapped' => __('Mapped', 'tijaraq'),
@@ -61,7 +61,7 @@ class Ecomm_Connector_Product_Mapping_Metabox
                 'reject' => __('Reject', 'tijaraq'),
                 'unmap' => __('Unmap', 'tijaraq'),
                 'ignore' => __('Ignore', 'tijaraq'),
-                'findProduct' => __('Find TijaraQ product', 'tijaraq'),
+                'findProduct' => __('Find Tijaraq product', 'tijaraq'),
                 /* translators: %s: match percentage */
                 'matchScore' => __('%s%% match', 'tijaraq'),
                 /* translators: 1: SKU, 2: stock */
@@ -75,7 +75,7 @@ class Ecomm_Connector_Product_Mapping_Metabox
     public static function render( $post ): void
     {
         if (!Ecomm_Connector_Connect_Page::is_connected()) {
-            echo '<p>' . esc_html__('Connect this store to TijaraQ to map products.', 'tijaraq') . '</p>';
+            echo '<p>' . esc_html__('Connect this store to Tijaraq to map products.', 'tijaraq') . '</p>';
 
             return;
         }
@@ -87,7 +87,7 @@ class Ecomm_Connector_Product_Mapping_Metabox
             return;
         }
         if ($product && $product->get_type() !== 'simple') {
-            echo '<p>' . esc_html__('This product type is not synced with TijaraQ.', 'tijaraq') . '</p>';
+            echo '<p>' . esc_html__('This product type is not synced with Tijaraq.', 'tijaraq') . '</p>';
 
             return;
         }
@@ -102,7 +102,7 @@ class Ecomm_Connector_Product_Mapping_Metabox
         }
 
         $wc_variation = wc_get_product($variation->ID);
-        echo '<div class="form-row form-row-full ecomm-connector-variation-row"><label>' . esc_html__('TijaraQ', 'tijaraq') . '</label>';
+        echo '<div class="form-row form-row-full ecomm-connector-variation-row"><label>' . esc_html__('Tijaraq', 'tijaraq') . '</label>';
         self::box( (int) $variation->post_parent, (int) $variation->ID, $wc_variation ? $wc_variation->get_sku() : '', $wc_variation ? $wc_variation->get_name() : '');
         echo '</div>';
     }

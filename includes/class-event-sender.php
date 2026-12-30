@@ -7,10 +7,10 @@ if (!defined('ABSPATH')) {
 /**
  * The Action Scheduler callback. AS does not retry failed one-off actions
  * by itself, so this class does: sign, POST, and on failure schedule a
- * new action with the SAME event_id (TijaraQ dedupes on it), an
+ * new action with the SAME event_id (Tijaraq dedupes on it), an
  * incremented attempt count and exponential backoff. After MAX_ATTEMPTS
  * the event is parked as 'failed' in the event log (the dead-letter
- * list) and can be retried from the TijaraQ admin page.
+ * list) and can be retried from the Tijaraq admin page.
  */
 class Ecomm_Connector_Event_Sender
 {

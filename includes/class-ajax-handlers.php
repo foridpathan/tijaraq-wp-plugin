@@ -5,7 +5,7 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * admin-ajax bridge between wp-admin screens and the TijaraQ channel API.
+ * admin-ajax bridge between wp-admin screens and the Tijaraq channel API.
  * Browser → admin-ajax (nonce + capability) → signed server-to-server call
  * (Ecomm_Connector_Api_Client). The shared secret never reaches the browser.
  */
@@ -111,7 +111,7 @@ class Ecomm_Connector_Ajax_Handlers
         delete_transient('ecomm_connector_order_status_' . $order_id);
         $result = Ecomm_Connector_Api_Client::request('POST', 'orders/' . $order_id . '/retry', []);
 
-        // TijaraQ never received this order: send it again from here.
+        // Tijaraq never received this order: send it again from here.
         if (is_wp_error($result) && (int) ( $result->get_error_data()['status'] ?? 0 ) === 404) {
             Ecomm_Connector_Event_Hooks::on_new_order($order_id);
             wp_send_json_success([ 'queued' => true ]);

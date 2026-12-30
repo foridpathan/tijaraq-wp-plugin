@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
-<ruleset name="TijaraQ WooCommerce plugin">
-    <description>WordPress Coding Standards for the TijaraQ plugin.</description>
+<ruleset name="Tijaraq WooCommerce plugin">
+    <description>WordPress Coding Standards for the Tijaraq plugin.</description>
     <file>tijaraq.php</file>
     <file>uninstall.php</file>
     <file>includes</file>

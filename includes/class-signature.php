@@ -5,8 +5,8 @@ if (! defined('ABSPATH')) {
 }
 
 /**
- * Request signing shared by every call between this plugin and TijaraQ,
- * in both directions (must match TijaraQ\WooCommerce\Support\PluginSignature).
+ * Request signing shared by every call between this plugin and Tijaraq,
+ * in both directions (must match the portal's own signing).
  *
  * The signature covers a timestamp, the HTTP method, the request path,
  * a unique request id and the body, so a captured request can't be
@@ -50,7 +50,7 @@ class Ecomm_Connector_Signature
     }
 
     /**
-     * permission_callback for inbound REST routes. TijaraQ signs the
+     * permission_callback for inbound REST routes. Tijaraq signs the
      * logical route (e.g. /ecomm-connector/v1/stock-update), which is the
      * same whether the site uses pretty permalinks or ?rest_route=.
      */

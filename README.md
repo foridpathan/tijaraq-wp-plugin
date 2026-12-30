@@ -1,6 +1,6 @@
-# TijaraQ for WooCommerce
+# Tijaraq for WooCommerce
 
-Connects your WooCommerce store to [TijaraQ](https://tijaraq.com): products, stock, orders and couriers in one place.
+Connects your WooCommerce store to [Tijaraq](https://tijaraq.com): products, stock, orders and couriers in one place.
 
 ## Download
 
@@ -12,7 +12,7 @@ Use this link, not the green **Code → Download ZIP** button. That one holds th
 
 1. In WordPress, open **Plugins → Add New → Upload Plugin** and choose `tijaraq.zip`.
 2. Choose **Install Now**, then **Activate**.
-3. In TijaraQ, open **Channels**, choose **WooCommerce** and enter the address of your store.
+3. In Tijaraq, open **Channels**, choose **WooCommerce** and enter the address of your store.
 4. Your store opens and asks you to confirm. Choose **Authorize connection**.
 
 To update, upload the new zip the same way and choose **Replace current with uploaded**. Your connection stays.

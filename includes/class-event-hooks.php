@@ -11,9 +11,9 @@ if (!defined('ABSPATH')) {
 class Ecomm_Connector_Event_Hooks
 {
     /**
-     * True while this plugin applies a change that came FROM TijaraQ
+     * True while this plugin applies a change that came FROM Tijaraq
      * (inbound stock/status update) - those writes are not reported back,
-     * so they can't loop. TijaraQ keeps its own echo guard as well.
+     * so they can't loop. Tijaraq keeps its own echo guard as well.
      */
     private static $suppressed = false;
 
@@ -129,7 +129,7 @@ class Ecomm_Connector_Event_Hooks
             return;
         }
 
-        // A deleted variation is reported with its parent. TijaraQ then
+        // A deleted variation is reported with its parent. Tijaraq then
         // forgets that variation only.
         $is_variation = $post_type === 'product_variation';
         self::dispatch('product.deleted', [
@@ -141,7 +141,7 @@ class Ecomm_Connector_Event_Hooks
 
     /**
      * Full and partial refunds. Each refund line points at the original
-     * order line (TijaraQ matches it by line_item_id).
+     * order line (Tijaraq matches it by line_item_id).
      */
     public static function on_order_refunded( $order_id, $refund_id ): void
     {
@@ -249,7 +249,7 @@ class Ecomm_Connector_Event_Hooks
     }
 
     /**
-     * What TijaraQ needs to make a product out of this one.
+     * What Tijaraq needs to make a product out of this one.
      *
      * `manage_stock` is true, false, or 'parent' for a variation that
      * shares the number of the whole product: then stock_quantity is not

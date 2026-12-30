@@ -2,7 +2,7 @@
 
 require_once __DIR__.'/TestCase.php';
 
-class SignatureTest extends TijaraQ_TestCase
+class SignatureTest extends Tijaraq_TestCase
 {
     private function signedRequest(string $secret, string $route, string $body, ?int $ts = null, string $requestId = 'req-1', string $method = 'POST'): WP_REST_Request
     {
@@ -54,7 +54,7 @@ class SignatureTest extends TijaraQ_TestCase
         $this->assertFalse(Ecomm_Connector_Signature::verify_rest_request($this->signedRequest('x', '/ecomm-connector/v1/stock-update', '{}')));
     }
 
-    /** Must stay byte-identical to TijaraQ\WooCommerce\Support\PluginSignature::sign(). */
+    /** Must stay byte-identical to the portal's own signing. */
     public function test_signature_format_matches_the_platform(): void
     {
         $expected = base64_encode(hash_hmac('sha256', "v2\n1700000000\nPOST\n/woocommerce/webhook\nevt-1\n{\"a\":1}", 'secret', true));

@@ -7,7 +7,7 @@ if (!defined('ABSPATH')) {
 /**
  * Local delivery log: one row per delivery attempt (sent / retrying /
  * failed / requeued). 'failed' rows keep the payload so the event can be
- * retried from the TijaraQ admin page. Rows older than RETENTION_DAYS are
+ * retried from the Tijaraq admin page. Rows older than RETENTION_DAYS are
  * pruned daily.
  */
 class Ecomm_Connector_Event_Log

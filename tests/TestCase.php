@@ -4,7 +4,7 @@ use Brain\Monkey;
 use Brain\Monkey\Functions;
 use PHPUnit\Framework\TestCase;
 
-abstract class TijaraQ_TestCase extends TestCase
+abstract class Tijaraq_TestCase extends TestCase
 {
     /** In-memory wp_options / transients. */
     protected $options = [];
