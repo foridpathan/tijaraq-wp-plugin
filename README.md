@@ -1,0 +1,35 @@
+# TijaraQ for WooCommerce
+
+Connects your WooCommerce store to [TijaraQ](https://tijaraq.com): products, stock, orders and couriers in one place.
+
+## Download
+
+**[Download tijaraq.zip](https://github.com/foridpathan/tijaraq-wp-plugin/releases/latest/download/tijaraq.zip)** (always the newest version)
+
+Use this link, not the green **Code → Download ZIP** button. That one holds the source code, and WordPress would install it as a second plugin instead of updating the first.
+
+## Install
+
+1. In WordPress, open **Plugins → Add New → Upload Plugin** and choose `tijaraq.zip`.
+2. Choose **Install Now**, then **Activate**.
+3. In TijaraQ, open **Channels**, choose **WooCommerce** and enter the address of your store.
+4. Your store opens and asks you to confirm. Choose **Authorize connection**.
+
+To update, upload the new zip the same way and choose **Replace current with uploaded**. Your connection stays.
+
+## Requirements
+
+- WordPress 6.4 or newer
+- WooCommerce 8.2 or newer
+- PHP 7.4 or newer
+- A store address that starts with `https://`
+
+## For developers
+
+```sh
+composer install
+composer test
+sh bin/build.sh            # builds tijaraq.zip
+```
+
+To release: change the version in both places in `tijaraq.php`, commit, then push a tag with the same number, such as `v0.4.0`. GitHub tests the plugin and publishes the zip.

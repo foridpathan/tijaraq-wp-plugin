@@ -1,0 +1,32 @@
+# Push a tag such as v0.4.0 and GitHub tests the plugin, builds the zip and publishes it.
+# Merchants always download the newest one from /releases/latest/download/tijaraq.zip
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+      - name: The tag must match the version in the plugin
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          grep -qxF " * Version:              $version" tijaraq.php
+          grep -qxF "define('ECOMM_CONNECTOR_VERSION', '$version');" tijaraq.php
+      - run: composer install --no-interaction --no-progress
+      - run: composer test
+      - run: sh bin/build.sh "$PWD/tijaraq.zip"
+      - name: Publish the zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" tijaraq.zip --title "TijaraQ for WooCommerce ${GITHUB_REF_NAME#v}" --generate-notes
