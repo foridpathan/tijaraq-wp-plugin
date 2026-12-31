@@ -221,6 +221,9 @@
         }
     });
 
+    // Tijaraq links here with the name of a product.
+    state.q = new URLSearchParams(window.location.search).get('q') || '';
+    $('#tijaraq-q').val(state.q);
     buttons();
     load();
     poll();

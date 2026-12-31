@@ -49,6 +49,14 @@ class Ecomm_Connector_Connect_Page
         return array_values(array_filter(array_map('strtolower', (array) apply_filters('tijaraq_allowed_platform_hosts', [ $host ]))));
     }
 
+    /** The Tijaraq this store is connected to. */
+    public static function host(): string
+    {
+        $host = wp_parse_url( (string) get_option(self::OPTION_WEBHOOK_URL), PHP_URL_HOST);
+
+        return is_string($host) ? $host : ( self::allowed_hosts()[0] ?? self::DEFAULT_PLATFORM_HOST );
+    }
+
     public static function is_allowed_platform_url( string $url ): bool
     {
         $parts = wp_parse_url($url);
@@ -186,6 +194,7 @@ class Ecomm_Connector_Connect_Page
         delete_option(self::OPTION_CONNECTED_AT);
         // The numbers in it belong to the account that was connected.
         delete_option(Ecomm_Connector_Product_Adder::OPTION_RUN);
+        delete_transient(Ecomm_Connector_Overview::TRANSIENT);
 
         if (function_exists('as_unschedule_all_actions')) {
             as_unschedule_all_actions('', [], ECOMM_CONNECTOR_AS_GROUP);

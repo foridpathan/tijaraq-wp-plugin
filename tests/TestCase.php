@@ -36,6 +36,11 @@ abstract class Tijaraq_TestCase extends TestCase
 
             return true;
         });
+        Functions\when('delete_transient')->alias(function ($key) use (&$options) {
+            unset($options['_transient_'.$key]);
+
+            return true;
+        });
         Functions\when('wp_parse_url')->alias('parse_url');
         Functions\when('home_url')->justReturn('https://shop.example.test');
         Functions\when('wp_generate_uuid4')->alias(function () {

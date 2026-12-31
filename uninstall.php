@@ -23,6 +23,8 @@ foreach ([
     delete_option($option);
 }
 
+delete_transient('ecomm_connector_overview');
+
 if (function_exists('as_unschedule_all_actions')) {
     as_unschedule_all_actions('', [], 'ecomm-connector');
 }

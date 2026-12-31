@@ -1,0 +1,76 @@
+/* The Tijaraq page in wp-admin. Colors of WordPress itself, with one accent of our own. */
+.tijaraq-page { --tijaraq: #3858e9; --tijaraq-line: #dcdcde; --tijaraq-soft: #646970; max-width: 1200px; }
+.tijaraq-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 8px 0 16px; }
+.tijaraq-head img { width: 36px; height: 36px; }
+.tijaraq-head h1 { margin: 0; padding: 0; font-size: 22px; font-weight: 600; line-height: 1.3; }
+.tijaraq-head .button { margin-inline-start: auto; }
+.tijaraq-page .nav-tab-wrapper { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 20px; padding: 0; border-bottom: 1px solid var(--tijaraq-line); }
+.tijaraq-page .nav-tab { margin: 0 0 -1px; padding: 10px 14px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--tijaraq-soft); font-size: 14px; font-weight: 500; }
+.tijaraq-page .nav-tab:hover { color: #1d2327; }
+.tijaraq-page .nav-tab-active, .tijaraq-page .nav-tab-active:hover { border-bottom-color: var(--tijaraq); color: #1d2327; }
+.tijaraq-card { box-sizing: border-box; margin: 0 0 16px; padding: 20px; border: 1px solid var(--tijaraq-line); border-radius: 10px; background: #fff; }
+.tijaraq-card h2 { margin: 0 0 12px; padding: 0; font-size: 14px; font-weight: 600; }
+.tijaraq-card > :last-child { margin-bottom: 0; }
+.tijaraq-page .notice.inline { margin: 0 0 16px; }
+.tijaraq-columns { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+.tijaraq-loading { display: flex; gap: 8px; align-items: center; color: var(--tijaraq-soft); }
+.tijaraq-loading .spinner { float: none; margin: 0; }
+
+.tijaraq-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
+.tijaraq-figure span, .tijaraq-figure small, .tijaraq-tile span, .tijaraq-tile small { color: var(--tijaraq-soft); font-size: 13px; }
+.tijaraq-figure strong, .tijaraq-tile strong { display: block; margin: 4px 0; color: #1d2327; font-size: 24px; font-weight: 600; line-height: 1.3; }
+.tijaraq-figure strong span { color: inherit; font-size: inherit; }
+.tijaraq-figure .is-up { color: #007017; }
+.tijaraq-figure .is-down, .tijaraq-tile .is-error { color: #b32d2e; }
+.tijaraq-tile .is-warning { color: #8a5a00; }
+.tijaraq-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-bottom: 16px; }
+.tijaraq-tile { display: block; margin: 0; padding: 16px; text-decoration: none; }
+a.tijaraq-tile:hover, a.tijaraq-tile:focus { border-color: var(--tijaraq); }
+
+.tijaraq-chart { display: flex; height: 140px; margin-top: 20px; border-bottom: 1px solid var(--tijaraq-line); }
+.tijaraq-day { position: relative; display: flex; flex: 1; align-items: flex-end; padding: 0 1px; }
+.tijaraq-day-bar { width: 100%; max-width: 20px; margin: 0 auto; border-radius: 4px 4px 0 0; background: #257de0; }
+.tijaraq-chart:hover .tijaraq-day:not(:hover) .tijaraq-day-bar { opacity: 0.45; }
+.tijaraq-tip { position: absolute; top: 0; z-index: 1; display: none; padding: 6px 10px; border: 1px solid var(--tijaraq-line); border-radius: 8px; background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); color: var(--tijaraq-soft); font-size: 12px; pointer-events: none; white-space: nowrap; inset-inline-start: 100%; }
+.tijaraq-day:nth-child(n + 16) .tijaraq-tip { inset-inline: auto 100%; }
+.tijaraq-tip strong { display: block; color: #1d2327; font-size: 13px; }
+.tijaraq-day:hover .tijaraq-tip { display: block; }
+.tijaraq-ends { display: flex; justify-content: space-between; margin-top: 6px; color: var(--tijaraq-soft); font-size: 12px; }
+
+.tijaraq-table { width: 100%; border-collapse: collapse; }
+.tijaraq-table th, .tijaraq-table td { padding: 10px 8px; border-bottom: 1px solid #f0f0f1; text-align: start; }
+.tijaraq-table th { color: var(--tijaraq-soft); font-weight: 500; }
+.tijaraq-table tr:last-child td { border-bottom: 0; }
+.tijaraq-table .tijaraq-number { text-align: end; white-space: nowrap; }
+.ecomm-connector-status.is-open { background: #e7f0fd; color: #1d56a8; }
+
+.tijaraq-facts { margin: 0 0 12px; }
+.tijaraq-facts div { display: flex; gap: 12px; justify-content: space-between; padding: 6px 0; }
+.tijaraq-facts dt { color: var(--tijaraq-soft); }
+.tijaraq-facts dd { margin: 0; text-align: end; overflow-wrap: anywhere; }
+.tijaraq-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tijaraq-actions .button-link-delete, .tijaraq-actions .button-link-delete:hover { border-color: currentcolor; background: none; color: #b32d2e; }
+.tijaraq-plan-name { font-size: 16px; }
+.tijaraq-card .description { margin-bottom: 16px; }
+.tijaraq-usage { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; margin: 0 0 12px; }
+.tijaraq-usage > span + span { color: var(--tijaraq-soft); }
+.tijaraq-bar { flex-basis: 100%; height: 6px; overflow: hidden; border-radius: 3px; background: #ebebeb; }
+.tijaraq-bar span { display: block; height: 100%; border-radius: 3px; background: var(--tijaraq); }
+.tijaraq-bar.is-warning span { background: #b28400; }
+.tijaraq-bar.is-exceeded span { background: #d63638; }
+
+.tijaraq-welcome { max-width: 640px; }
+.tijaraq-steps { margin: 20px 0; padding: 0; list-style: none; counter-reset: step; }
+.tijaraq-steps li { position: relative; margin: 0 0 16px; padding-inline-start: 44px; counter-increment: step; }
+.tijaraq-steps li::before { position: absolute; width: 28px; height: 28px; border-radius: 50%; background: #e7ebfd; color: var(--tijaraq); font-weight: 600; line-height: 28px; text-align: center; content: counter(step); inset-inline-start: 0; }
+.tijaraq-steps strong, .tijaraq-steps span { display: block; }
+.tijaraq-steps span { color: var(--tijaraq-soft); }
+
+.tijaraq-page .widefat { overflow: hidden; border-color: var(--tijaraq-line); border-radius: 10px; box-shadow: none; }
+.tijaraq-page .tijaraq-run { border-radius: 10px; }
+.tijaraq-page #tijaraq-q { min-width: 260px; }
+.tijaraq-card .form-table { margin-top: 0; }
+
+@media (max-width: 1100px) {
+    .tijaraq-columns { grid-template-columns: minmax(0, 1fr); }
+}

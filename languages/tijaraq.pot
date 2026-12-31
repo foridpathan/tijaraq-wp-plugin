@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Tijaraq\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 19:38+0600\n"
+"POT-Creation-Date: 2026-12-31 21:58+0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -40,11 +40,11 @@ msgstr ""
 msgid "Invalid request."
 msgstr ""
 
-#: includes/class-ajax-handlers.php:195
+#: includes/class-ajax-handlers.php:202
 msgid "Your Tijaraq cannot add products to a store yet."
 msgstr ""
 
-#: includes/class-ajax-handlers.php:205
+#: includes/class-ajax-handlers.php:212
 msgid "This event cannot be retried."
 msgstr ""
 
@@ -58,105 +58,105 @@ msgstr ""
 msgid "Tijaraq request failed (HTTP %d)."
 msgstr ""
 
-#: includes/class-connect-page.php:36 includes/class-connect-page.php:87
+#: includes/class-connect-page.php:36 includes/class-connect-page.php:95
 msgid "Connect to Tijaraq"
 msgstr ""
 
 #: includes/class-connect-page.php:37 includes/class-dashboard-page.php:26
-#: includes/class-dashboard-page.php:106 includes/class-order-status.php:37
-#: includes/class-order-status.php:63
+#: includes/class-dashboard-page.php:108 includes/class-order-status.php:37
+#: includes/class-order-status.php:63 includes/class-overview.php:75
 #: includes/class-product-mapping-metabox.php:26
 #: includes/class-product-mapping-metabox.php:105
 msgid "Tijaraq"
 msgstr ""
 
-#: includes/class-connect-page.php:73 includes/class-connect-page.php:110
+#: includes/class-connect-page.php:81 includes/class-connect-page.php:118
 msgid "You do not have permission to connect this store."
 msgstr ""
 
-#: includes/class-connect-page.php:80
+#: includes/class-connect-page.php:88
 msgid ""
 "Missing or invalid connection request. Start the connection from Tijaraq, "
 "not from this page."
 msgstr ""
 
-#: includes/class-connect-page.php:84
+#: includes/class-connect-page.php:92
 msgid "This connection request does not come from Tijaraq and was blocked."
 msgstr ""
 
 #. translators: %s: platform host name
-#: includes/class-connect-page.php:90
+#: includes/class-connect-page.php:98
 #, php-format
 msgid "This store will send its products, stock and orders to %s."
 msgstr ""
 
-#: includes/class-connect-page.php:95
+#: includes/class-connect-page.php:103
 msgid ""
 "This store is already connected. Authorizing again replaces the existing "
 "connection."
 msgstr ""
 
-#: includes/class-connect-page.php:103
+#: includes/class-connect-page.php:111
 msgid "Authorize connection"
 msgstr ""
 
-#: includes/class-connect-page.php:119
+#: includes/class-connect-page.php:127
 msgid "Missing or invalid connection request."
 msgstr ""
 
-#: includes/class-connect-page.php:137
+#: includes/class-connect-page.php:145
 msgid "Could not reach Tijaraq: "
 msgstr ""
 
-#: includes/class-connect-page.php:145
+#: includes/class-connect-page.php:153
 msgid ""
 "Tijaraq rejected the connection. The connect link may have expired - start "
 "again from Tijaraq."
 msgstr ""
 
-#: includes/class-connect-page.php:164 includes/class-dashboard-page.php:318
-#: includes/class-dashboard-page.php:368
+#: includes/class-connect-page.php:172 includes/class-dashboard-page.php:290
+#: includes/class-dashboard-page.php:340
 msgid "You do not have permission to do this."
 msgstr ""
 
-#: includes/class-dashboard-page.php:40
+#: includes/class-dashboard-page.php:41
 msgid "Queued"
 msgstr ""
 
-#: includes/class-dashboard-page.php:40
+#: includes/class-dashboard-page.php:41
 msgid "Could not retry"
 msgstr ""
 
-#: includes/class-dashboard-page.php:53
-msgid "Loading…"
-msgstr ""
-
-#: includes/class-dashboard-page.php:54
+#: includes/class-dashboard-page.php:41 includes/class-dashboard-page.php:55
 msgid "Something went wrong. Try again."
 msgstr ""
 
-#: includes/class-dashboard-page.php:55
+#: includes/class-dashboard-page.php:54 includes/class-overview.php:26
+msgid "Loading…"
+msgstr ""
+
+#: includes/class-dashboard-page.php:56
 msgid "This store has every product of Tijaraq that fits."
 msgstr ""
 
-#: includes/class-dashboard-page.php:56 includes/class-dashboard-page.php:201
+#: includes/class-dashboard-page.php:57 includes/class-dashboard-page.php:173
 msgid "All categories"
 msgstr ""
 
 #. translators: %s: number of products
-#: includes/class-dashboard-page.php:58
+#: includes/class-dashboard-page.php:59
 #, php-format
 msgid "Add selected (%s)"
 msgstr ""
 
 #. translators: %s: number of products
-#: includes/class-dashboard-page.php:60
+#: includes/class-dashboard-page.php:61
 #, php-format
 msgid "Add all (%s)"
 msgstr ""
 
 #. translators: %s: number of products
-#: includes/class-dashboard-page.php:62
+#: includes/class-dashboard-page.php:63
 #, php-format
 msgid ""
 "Add %s products to this store? Products that look like one you already have "
@@ -164,13 +164,13 @@ msgid ""
 msgstr ""
 
 #. translators: %s: number of variants
-#: includes/class-dashboard-page.php:64
+#: includes/class-dashboard-page.php:65
 #, php-format
 msgid "%s variants"
 msgstr ""
 
 #. translators: %s: name of a product in this store
-#: includes/class-dashboard-page.php:66
+#: includes/class-dashboard-page.php:67
 #, php-format
 msgid ""
 "Looks like \"%s\" in this store. If it is the same, match it on that product "
@@ -178,361 +178,334 @@ msgid ""
 msgstr ""
 
 #. translators: 1: page, 2: number of pages
-#: includes/class-dashboard-page.php:68
+#: includes/class-dashboard-page.php:69
 #, php-format
 msgid "Page %1$s of %2$s"
 msgstr ""
 
 #. translators: %s: name of a product
-#: includes/class-dashboard-page.php:70
+#: includes/class-dashboard-page.php:71
 #, php-format
 msgid "Select %s"
 msgstr ""
 
 #. translators: 1: finished products, 2: all products
-#: includes/class-dashboard-page.php:72
+#: includes/class-dashboard-page.php:73
 #, php-format
 msgid "Adding products: %1$s of %2$s. You can leave this page."
 msgstr ""
 
 #. translators: 1: added products, 2: failed products
-#: includes/class-dashboard-page.php:74
+#: includes/class-dashboard-page.php:75
 #, php-format
 msgid "Done: %1$s added, %2$s not added."
 msgstr ""
 
 #. translators: %s: number of products
-#: includes/class-dashboard-page.php:76
+#: includes/class-dashboard-page.php:77
 #, php-format
 msgid "Stopped. %s products are left."
 msgstr ""
 
-#: includes/class-dashboard-page.php:77
+#: includes/class-dashboard-page.php:78
 msgid "Stop"
 msgstr ""
 
-#: includes/class-dashboard-page.php:78
+#: includes/class-dashboard-page.php:79
 msgid "Continue"
 msgstr ""
 
-#: includes/class-dashboard-page.php:79
+#: includes/class-dashboard-page.php:80
 msgid "Try again"
 msgstr ""
 
-#: includes/class-dashboard-page.php:80
+#: includes/class-dashboard-page.php:81
 msgid "Open product"
 msgstr ""
 
-#: includes/class-dashboard-page.php:88
-msgid "Connection"
+#: includes/class-dashboard-page.php:89
+msgid "Overview"
 msgstr ""
 
-#: includes/class-dashboard-page.php:89
+#: includes/class-dashboard-page.php:90 includes/class-overview.php:193
 msgid "Add products"
 msgstr ""
 
-#: includes/class-dashboard-page.php:90
+#: includes/class-dashboard-page.php:91
 msgid "Sync log"
 msgstr ""
 
-#: includes/class-dashboard-page.php:91
+#: includes/class-dashboard-page.php:92
 msgid "Settings"
 msgstr ""
 
-#: includes/class-dashboard-page.php:92
+#: includes/class-dashboard-page.php:93
 msgid "Health check"
 msgstr ""
 
-#: includes/class-dashboard-page.php:99
+#: includes/class-dashboard-page.php:100
 msgid "You do not have permission to view this page."
 msgstr ""
 
-#: includes/class-dashboard-page.php:109
-msgid "Store connected to Tijaraq."
-msgstr ""
-
 #: includes/class-dashboard-page.php:110
-msgid "Store disconnected from Tijaraq."
-msgstr ""
-
-#: includes/class-dashboard-page.php:111
-msgid "Connection check sent - see the sync log shortly."
-msgstr ""
-
-#: includes/class-dashboard-page.php:112
-msgid "Settings saved."
-msgstr ""
-
-#: includes/class-dashboard-page.php:155 includes/class-dashboard-page.php:249
-msgid "Status"
-msgstr ""
-
-#: includes/class-dashboard-page.php:157
 msgid "Connected"
 msgstr ""
 
-#: includes/class-dashboard-page.php:158 includes/class-dashboard-page.php:352
+#: includes/class-dashboard-page.php:110 includes/class-overview.php:48
+msgid "Open Tijaraq"
+msgstr ""
+
+#: includes/class-dashboard-page.php:111 includes/class-dashboard-page.php:324
 msgid "Not connected"
 msgstr ""
 
-#: includes/class-dashboard-page.php:160
-msgid "Site URL"
+#: includes/class-dashboard-page.php:116
+msgid "Store connected to Tijaraq."
 msgstr ""
 
-#: includes/class-dashboard-page.php:161
-msgid "Connected at"
+#: includes/class-dashboard-page.php:117
+msgid "Store disconnected from Tijaraq."
 msgstr ""
 
-#: includes/class-dashboard-page.php:162
-msgid "Tijaraq host"
+#: includes/class-dashboard-page.php:118
+msgid "Connection check sent - see the sync log shortly."
 msgstr ""
 
-#: includes/class-dashboard-page.php:166
-msgid ""
-"Start the connection from Tijaraq: Sales channels › Connect store › "
-"WooCommerce."
+#: includes/class-dashboard-page.php:119
+msgid "Settings saved."
 msgstr ""
 
-#: includes/class-dashboard-page.php:175
-msgid "Run connection check"
-msgstr ""
-
-#: includes/class-dashboard-page.php:178
-msgid ""
-"Disconnect this store from Tijaraq? Stock and orders stop syncing until you "
-"reconnect from Tijaraq."
-msgstr ""
-
-#: includes/class-dashboard-page.php:181
-msgid "Disconnect"
-msgstr ""
-
-#: includes/class-dashboard-page.php:189 includes/class-dashboard-page.php:285
+#: includes/class-dashboard-page.php:161 includes/class-dashboard-page.php:257
 msgid "Connect this store to Tijaraq first."
 msgstr ""
 
-#: includes/class-dashboard-page.php:195
+#: includes/class-dashboard-page.php:167
 msgid ""
 "These products are in Tijaraq but not in this store. Add them with their "
 "variants, prices, stock and photos. The photos are saved in the media "
 "library of this store."
 msgstr ""
 
-#: includes/class-dashboard-page.php:198
+#: includes/class-dashboard-page.php:170
 msgid "Search products"
 msgstr ""
 
-#: includes/class-dashboard-page.php:199
+#: includes/class-dashboard-page.php:171
 msgid "Name, SKU or barcode"
 msgstr ""
 
-#: includes/class-dashboard-page.php:200 includes/class-dashboard-page.php:205
+#: includes/class-dashboard-page.php:172 includes/class-dashboard-page.php:177
 msgid "Category"
 msgstr ""
 
-#: includes/class-dashboard-page.php:202
+#: includes/class-dashboard-page.php:174
 msgid "Search"
 msgstr ""
 
-#: includes/class-dashboard-page.php:204
+#: includes/class-dashboard-page.php:176
 msgid "Select this page"
 msgstr ""
 
-#: includes/class-dashboard-page.php:205
+#: includes/class-dashboard-page.php:177
 msgid "Photo"
 msgstr ""
 
-#: includes/class-dashboard-page.php:205
+#: includes/class-dashboard-page.php:177
 msgid "Product"
 msgstr ""
 
-#: includes/class-dashboard-page.php:206
+#: includes/class-dashboard-page.php:178
 msgid "Price"
 msgstr ""
 
-#: includes/class-dashboard-page.php:206 includes/class-dashboard-page.php:303
+#: includes/class-dashboard-page.php:178 includes/class-dashboard-page.php:275
 msgid "Stock"
 msgstr ""
 
-#: includes/class-dashboard-page.php:207
+#: includes/class-dashboard-page.php:179
 msgid "Previous"
 msgstr ""
 
-#: includes/class-dashboard-page.php:207
+#: includes/class-dashboard-page.php:179
 msgid "Next"
 msgstr ""
 
-#: includes/class-dashboard-page.php:208
+#: includes/class-dashboard-page.php:180
 msgid "Add them as"
 msgstr ""
 
-#: includes/class-dashboard-page.php:209
+#: includes/class-dashboard-page.php:181
 msgid "Draft, so you can check them first"
 msgstr ""
 
-#: includes/class-dashboard-page.php:210
+#: includes/class-dashboard-page.php:182
 msgid "Published, for sale at once"
 msgstr ""
 
-#: includes/class-dashboard-page.php:212
+#: includes/class-dashboard-page.php:184
 msgid ""
 "Afterwards Tijaraq keeps only the stock up to date. Names, descriptions, "
 "photos and prices you change here stay as you leave them."
 msgstr ""
 
-#: includes/class-dashboard-page.php:225
+#: includes/class-dashboard-page.php:197
 msgid "All statuses"
 msgstr ""
 
-#: includes/class-dashboard-page.php:225
+#: includes/class-dashboard-page.php:197
 msgid "Sent"
 msgstr ""
 
-#: includes/class-dashboard-page.php:225
+#: includes/class-dashboard-page.php:197
 msgid "Retrying"
 msgstr ""
 
-#: includes/class-dashboard-page.php:225 includes/class-order-status.php:183
+#: includes/class-dashboard-page.php:197 includes/class-order-status.php:183
+#: includes/class-overview.php:61
 msgid "Failed"
 msgstr ""
 
-#: includes/class-dashboard-page.php:225
+#: includes/class-dashboard-page.php:197
 msgid "Requeued"
 msgstr ""
 
-#: includes/class-dashboard-page.php:236
+#: includes/class-dashboard-page.php:208
 msgid "All events"
 msgstr ""
 
-#: includes/class-dashboard-page.php:239
+#: includes/class-dashboard-page.php:211
 msgid "Filter"
 msgstr ""
 
-#: includes/class-dashboard-page.php:243
+#: includes/class-dashboard-page.php:215
 msgid "No events yet."
 msgstr ""
 
-#: includes/class-dashboard-page.php:249
+#: includes/class-dashboard-page.php:221
 msgid "Event"
 msgstr ""
 
-#: includes/class-dashboard-page.php:249
+#: includes/class-dashboard-page.php:221 includes/class-overview.php:218
+msgid "Status"
+msgstr ""
+
+#: includes/class-dashboard-page.php:221
 msgid "Attempt"
 msgstr ""
 
-#: includes/class-dashboard-page.php:249
+#: includes/class-dashboard-page.php:221
 msgid "Response"
 msgstr ""
 
-#: includes/class-dashboard-page.php:249
+#: includes/class-dashboard-page.php:221
 msgid "Error"
 msgstr ""
 
-#: includes/class-dashboard-page.php:249
+#: includes/class-dashboard-page.php:221
 msgid "When"
 msgstr ""
 
-#: includes/class-dashboard-page.php:265
+#: includes/class-dashboard-page.php:237
 msgid "Retry"
 msgstr ""
 
-#: includes/class-dashboard-page.php:303
+#: includes/class-dashboard-page.php:275
 msgid ""
 "Tijaraq sends its stock numbers to this store. Change stock in Tijaraq: a "
 "number that is changed here is set back."
 msgstr ""
 
-#: includes/class-dashboard-page.php:305
+#: includes/class-dashboard-page.php:277
 msgid "Safety buffer"
 msgstr ""
 
-#: includes/class-dashboard-page.php:305
+#: includes/class-dashboard-page.php:277
 msgid "Units held back from WooCommerce to avoid overselling."
 msgstr ""
 
-#: includes/class-dashboard-page.php:307
+#: includes/class-dashboard-page.php:279
 msgid "Mapping"
 msgstr ""
 
-#: includes/class-dashboard-page.php:307
+#: includes/class-dashboard-page.php:279
 msgid "Map products automatically when SKU or barcode match exactly"
 msgstr ""
 
-#: includes/class-dashboard-page.php:308
+#: includes/class-dashboard-page.php:280
 msgid "Notifications"
 msgstr ""
 
-#: includes/class-dashboard-page.php:308
+#: includes/class-dashboard-page.php:280
 msgid "Notify me in Tijaraq when a sync fails"
 msgstr ""
 
-#: includes/class-dashboard-page.php:311
+#: includes/class-dashboard-page.php:283
 msgid "Save settings"
 msgstr ""
 
-#: includes/class-dashboard-page.php:344
+#: includes/class-dashboard-page.php:316
 msgid "WordPress"
 msgstr ""
 
-#: includes/class-dashboard-page.php:345
+#: includes/class-dashboard-page.php:317
 msgid "WooCommerce"
 msgstr ""
 
-#: includes/class-dashboard-page.php:346
+#: includes/class-dashboard-page.php:318
 msgid "PHP"
 msgstr ""
 
-#: includes/class-dashboard-page.php:347
+#: includes/class-dashboard-page.php:319
 msgid "OpenSSL (secret encryption)"
 msgstr ""
 
-#: includes/class-dashboard-page.php:347
+#: includes/class-dashboard-page.php:319
 msgid "Available"
 msgstr ""
 
-#: includes/class-dashboard-page.php:347 includes/class-dashboard-page.php:348
+#: includes/class-dashboard-page.php:319 includes/class-dashboard-page.php:320
 msgid "Missing"
 msgstr ""
 
-#: includes/class-dashboard-page.php:348
+#: includes/class-dashboard-page.php:320
 msgid "Action Scheduler"
 msgstr ""
 
 #. translators: 1: pending, 2: failed
-#: includes/class-dashboard-page.php:348
+#: includes/class-dashboard-page.php:320
 #, php-format
 msgid "%1$d pending, %2$d failed"
 msgstr ""
 
-#: includes/class-dashboard-page.php:349
+#: includes/class-dashboard-page.php:321
 msgid "WP-Cron"
 msgstr ""
 
-#: includes/class-dashboard-page.php:349
+#: includes/class-dashboard-page.php:321
 msgid "Disabled (needs a server cron)"
 msgstr ""
 
-#: includes/class-dashboard-page.php:349
+#: includes/class-dashboard-page.php:321
 msgid "Enabled"
 msgstr ""
 
-#: includes/class-dashboard-page.php:350
+#: includes/class-dashboard-page.php:322
 msgid "Last event delivered"
 msgstr ""
 
-#: includes/class-dashboard-page.php:350
+#: includes/class-dashboard-page.php:322 includes/class-overview.php:59
 msgid "Never"
 msgstr ""
 
-#: includes/class-dashboard-page.php:351
+#: includes/class-dashboard-page.php:323
 msgid "Failed deliveries (stored)"
 msgstr ""
 
-#: includes/class-dashboard-page.php:352
+#: includes/class-dashboard-page.php:324
 msgid "Round trip to Tijaraq"
 msgstr ""
 
-#: includes/class-dashboard-page.php:352
+#: includes/class-dashboard-page.php:324
 msgid "OK"
 msgstr ""
 
@@ -572,6 +545,302 @@ msgstr ""
 
 #: includes/class-order-status.php:185
 msgid "Unknown"
+msgstr ""
+
+#: includes/class-overview.php:37
+msgid "Sign in to Tijaraq"
+msgstr ""
+
+#: includes/class-overview.php:37
+msgid "Or make an account there first."
+msgstr ""
+
+#: includes/class-overview.php:38
+msgid "Connect this store"
+msgstr ""
+
+#: includes/class-overview.php:38
+msgid ""
+"Choose Sales channels › Connect store › WooCommerce and enter the address "
+"below."
+msgstr ""
+
+#: includes/class-overview.php:39
+msgid "Confirm here"
+msgstr ""
+
+#: includes/class-overview.php:39
+msgid ""
+"You come back to this site to allow the connection. Then you choose which "
+"products to bring over."
+msgstr ""
+
+#: includes/class-overview.php:42
+msgid "Connect this store to Tijaraq"
+msgstr ""
+
+#: includes/class-overview.php:43
+msgid ""
+"Products, stock, orders and couriers of all your sales channels in one place."
+msgstr ""
+
+#: includes/class-overview.php:58
+msgid "Sent to Tijaraq"
+msgstr ""
+
+#: includes/class-overview.php:59
+msgid "Last delivery"
+msgstr ""
+
+#: includes/class-overview.php:63
+msgid "None"
+msgstr ""
+
+#: includes/class-overview.php:66
+msgid "Open the sync log"
+msgstr ""
+
+#: includes/class-overview.php:73
+msgid "Connection"
+msgstr ""
+
+#: includes/class-overview.php:74
+msgid "This store"
+msgstr ""
+
+#: includes/class-overview.php:76
+msgid "Since"
+msgstr ""
+
+#: includes/class-overview.php:77
+msgid "Plugin"
+msgstr ""
+
+#: includes/class-overview.php:83
+msgid "Run connection check"
+msgstr ""
+
+#: includes/class-overview.php:86
+msgid ""
+"Disconnect this store from Tijaraq? Stock and orders stop syncing until you "
+"reconnect from Tijaraq."
+msgstr ""
+
+#: includes/class-overview.php:89
+msgid "Disconnect"
+msgstr ""
+
+#: includes/class-overview.php:109
+msgid "Your Tijaraq does not send an overview yet. Syncing works as usual."
+msgstr ""
+
+#: includes/class-overview.php:129
+msgid "One step left: bring your products over."
+msgstr ""
+
+#: includes/class-overview.php:129
+msgid "Stock is only sent after that."
+msgstr ""
+
+#: includes/class-overview.php:129
+msgid "Import products"
+msgstr ""
+
+#: includes/class-overview.php:132
+msgid "The last payment for your plan failed."
+msgstr ""
+
+#: includes/class-overview.php:132
+msgid "Open billing"
+msgstr ""
+
+#. translators: %s: number of days
+#: includes/class-overview.php:135
+#, php-format
+msgid "Days left in your trial: %s"
+msgstr ""
+
+#: includes/class-overview.php:135
+msgid "See plans"
+msgstr ""
+
+#: includes/class-overview.php:147
+msgid "Sales in the last 30 days"
+msgstr ""
+
+#: includes/class-overview.php:148
+msgid "Net sales"
+msgstr ""
+
+#: includes/class-overview.php:149
+msgid "Orders"
+msgstr ""
+
+#: includes/class-overview.php:150
+msgid "Average order"
+msgstr ""
+
+#. translators: %s: number of orders
+#: includes/class-overview.php:170
+#, php-format
+msgid "Orders: %s"
+msgstr ""
+
+#: includes/class-overview.php:178
+msgid "Sales per day"
+msgstr ""
+
+#. translators: %s: number of products
+#: includes/class-overview.php:191 includes/class-overview.php:245
+msgid "Products"
+msgstr ""
+
+#: includes/class-overview.php:191
+msgid "All matched"
+msgstr ""
+
+#: includes/class-overview.php:191
+#, php-format
+msgid "Not matched: %s"
+msgstr ""
+
+#: includes/class-overview.php:193
+msgid "Not in this store yet"
+msgstr ""
+
+#: includes/class-overview.php:193
+msgid "Nothing to do"
+msgstr ""
+
+#. translators: %s: number of products
+#: includes/class-overview.php:197
+msgid "Out of stock"
+msgstr ""
+
+#: includes/class-overview.php:197
+#, php-format
+msgid "Almost out: %s"
+msgstr ""
+
+#: includes/class-overview.php:199
+msgid "Failed in Tijaraq"
+msgstr ""
+
+#: includes/class-overview.php:199
+msgid "Everything arrived"
+msgstr ""
+
+#: includes/class-overview.php:199
+msgid "Needs a look"
+msgstr ""
+
+#: includes/class-overview.php:207
+msgid "Draft"
+msgstr ""
+
+#: includes/class-overview.php:208
+msgid "Open"
+msgstr ""
+
+#: includes/class-overview.php:209
+msgid "Completed"
+msgstr ""
+
+#: includes/class-overview.php:210
+msgid "Cancelled"
+msgstr ""
+
+#: includes/class-overview.php:212
+msgid "Latest orders in Tijaraq"
+msgstr ""
+
+#: includes/class-overview.php:215
+msgid "New orders of this store appear here."
+msgstr ""
+
+#: includes/class-overview.php:218
+msgid "Order"
+msgstr ""
+
+#: includes/class-overview.php:218
+msgid "Date"
+msgstr ""
+
+#: includes/class-overview.php:218
+msgid "Total"
+msgstr ""
+
+#: includes/class-overview.php:236
+msgid "Trial"
+msgstr ""
+
+#: includes/class-overview.php:237
+msgid "Active"
+msgstr ""
+
+#: includes/class-overview.php:238 includes/class-overview.php:239
+msgid "Payment failed"
+msgstr ""
+
+#: includes/class-overview.php:240
+msgid "Paused"
+msgstr ""
+
+#: includes/class-overview.php:241
+msgid "Ending"
+msgstr ""
+
+#: includes/class-overview.php:244
+msgid "Orders this month"
+msgstr ""
+
+#: includes/class-overview.php:246
+msgid "Sales channels"
+msgstr ""
+
+#: includes/class-overview.php:249
+msgid "Your plan"
+msgstr ""
+
+#. translators: %s: price
+#: includes/class-overview.php:256
+#, php-format
+msgid "%s per year"
+msgstr ""
+
+#: includes/class-overview.php:256
+#, php-format
+msgid "%s per month"
+msgstr ""
+
+#. translators: %s: date
+#: includes/class-overview.php:262
+#, php-format
+msgid "Ends on %s."
+msgstr ""
+
+#. translators: 1: number of days, 2: date
+#: includes/class-overview.php:265
+#, php-format
+msgid "Days left in your trial: %1$s (%2$s)"
+msgstr ""
+
+#. translators: %s: date
+#: includes/class-overview.php:268
+#, php-format
+msgid "Next payment on %s."
+msgstr ""
+
+#: includes/class-overview.php:274
+msgid "Unlimited"
+msgstr ""
+
+#: includes/class-overview.php:282
+msgid "Manage plan"
+msgstr ""
+
+#: includes/class-overview.php:303
+msgid "vs 30 days before"
 msgstr ""
 
 #: includes/class-product-adder.php:39

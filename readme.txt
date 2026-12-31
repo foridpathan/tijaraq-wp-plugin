@@ -3,7 +3,7 @@ Tags: woocommerce, inventory, orders, stock sync, multichannel
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.5.0
+Stable tag: 0.6.0
 License: MIT
 License URI: https://opensource.org/license/mit
 
@@ -34,7 +34,8 @@ This plugin connects to Tijaraq (app.tijaraq.com), the service that manages your
 
 * When an order is created, changes status or is refunded: order number, items, totals, payment method, customer note, and the customer's name, email, phone, billing address and shipping address.
 * When a product is created, changed or deleted, or its stock changes: product details such as name, SKU, barcode, description, price, cost, weight, image address, category, brand, variations and stock.
-* When you use the Tijaraq screens in WordPress: your catalog searches, product matches, settings and the ids of the orders shown. When you add products from Tijaraq: the ids, SKUs and prices of the products made in your store.
+* When you open the Tijaraq overview: a request for the sales, latest orders, stock and plan it shows. Tijaraq's answer is kept on your site for one minute.
+* When you use the other Tijaraq screens in WordPress: your catalog searches, product matches, settings and the ids of the orders shown. When you add products from Tijaraq: the ids, SKUs and prices of the products made in your store.
 * When Tijaraq checks that both sides agree, it requests the same product, stock and order data from your store.
 
 When you add products from Tijaraq, their photos are downloaded once into your media library, from the addresses saved with those products in Tijaraq. A photo that was entered as a link is downloaded from the website it is on, which then sees the address of your server.
@@ -75,6 +76,11 @@ Only their stock. Names, descriptions, photos and prices that you change in WooC
 Deleting it removes its settings, connection key, event log and product matches from your WordPress database. Your WooCommerce products and orders stay. Data already sent to Tijaraq is covered by its privacy policy.
 
 == Changelog ==
+
+= 0.6.0 =
+* New: an overview with sales, latest orders, stock and your Tijaraq plan.
+* The Tijaraq pages have a new look.
+* Fixed: sync log entries older than 30 days were not removed.
 
 = 0.5.0 =
 * New: add products from Tijaraq to your store, with their variations, prices, stock and photos.

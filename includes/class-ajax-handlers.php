@@ -16,7 +16,7 @@ class Ecomm_Connector_Ajax_Handlers
 
     public static function init(): void
     {
-        foreach ([ 'mapping_state', 'search_products', 'map_product', 'mapping_action', 'retry_order', 'retry_event', 'offers', 'add_start', 'add_status', 'add_again', 'add_stop' ] as $action) {
+        foreach ([ 'mapping_state', 'search_products', 'map_product', 'mapping_action', 'retry_order', 'retry_event', 'offers', 'add_start', 'add_status', 'add_again', 'add_stop', 'overview' ] as $action) {
             add_action('wp_ajax_ecomm_connector_' . $action, [ __CLASS__, $action ]);
         }
     }
@@ -118,6 +118,13 @@ class Ecomm_Connector_Ajax_Handlers
         }
 
         self::respond($result);
+    }
+
+    /** The first tab, with the numbers of Tijaraq. */
+    public static function overview(): void
+    {
+        self::guard();
+        wp_send_json_success(Ecomm_Connector_Overview::load());
     }
 
     /** Products of Tijaraq that this store does not have. */

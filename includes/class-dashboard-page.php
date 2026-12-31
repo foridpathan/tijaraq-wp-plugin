@@ -5,7 +5,7 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Top-level "Tijaraq" admin page: Connection, Sync log (filter + retry),
+ * Top-level "Tijaraq" admin page: Overview, Add products, Sync log (filter + retry),
  * Settings (stored on Tijaraq, per connection) and Health check.
  */
 class Ecomm_Connector_Dashboard_Page
@@ -33,11 +33,12 @@ class Ecomm_Connector_Dashboard_Page
         }
 
         wp_enqueue_style('ecomm-connector-product-mapping', plugins_url('assets/product-mapping.css', ECOMM_CONNECTOR_FILE), [], ECOMM_CONNECTOR_VERSION);
+        wp_enqueue_style('tijaraq-admin', plugins_url('assets/admin.css', ECOMM_CONNECTOR_FILE), [ 'ecomm-connector-product-mapping' ], ECOMM_CONNECTOR_VERSION);
         wp_enqueue_script('ecomm-connector-admin', plugins_url('assets/admin.js', ECOMM_CONNECTOR_FILE), [ 'jquery' ], ECOMM_CONNECTOR_VERSION, true);
         wp_localize_script('ecomm-connector-admin', 'EcommConnectorAdmin', [
             'ajaxUrl' => admin_url('admin-ajax.php'),
             'nonce' => wp_create_nonce(Ecomm_Connector_Ajax_Handlers::NONCE_ACTION),
-            'i18n' => [ 'queued' => __('Queued', 'tijaraq'), 'failed' => __('Could not retry', 'tijaraq') ],
+            'i18n' => [ 'queued' => __('Queued', 'tijaraq'), 'failed' => __('Could not retry', 'tijaraq'), 'error' => __('Something went wrong. Try again.', 'tijaraq') ],
         ]);
 
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- which tab is shown.
@@ -85,7 +86,7 @@ class Ecomm_Connector_Dashboard_Page
     private static function tabs(): array
     {
         return [
-            'connection' => __('Connection', 'tijaraq'),
+            'connection' => __('Overview', 'tijaraq'),
             'products' => __('Add products', 'tijaraq'),
             'log' => __('Sync log', 'tijaraq'),
             'settings' => __('Settings', 'tijaraq'),
@@ -103,7 +104,13 @@ class Ecomm_Connector_Dashboard_Page
         $tab = isset($_GET['tab']) ? sanitize_key(wp_unslash($_GET['tab'])) : 'connection';
         $tab = array_key_exists($tab, self::tabs()) ? $tab : 'connection';
 
-        echo '<div class="wrap"><h1>' . esc_html__('Tijaraq', 'tijaraq') . '</h1>';
+        $connected = Ecomm_Connector_Connect_Page::is_connected();
+        echo '<div class="wrap tijaraq-page"><div class="tijaraq-head"><img src="' . esc_url(plugins_url('assets/mark.png', ECOMM_CONNECTOR_FILE)) . '" alt=""><h1>' . esc_html__('Tijaraq', 'tijaraq') . '</h1>';
+        echo $connected
+            ? '<span class="ecomm-connector-status is-synced">' . esc_html__('Connected', 'tijaraq') . '</span><a class="button button-primary" href="' . esc_url('https://' . Ecomm_Connector_Connect_Page::host()) . '" target="_blank" rel="noopener">' . esc_html__('Open Tijaraq', 'tijaraq') . '</a>'
+            : '<span class="ecomm-connector-status is-failed">' . esc_html__('Not connected', 'tijaraq') . '</span>';
+        // WordPress moves its notices to the place after this line.
+        echo '</div><hr class="wp-header-end">';
 
         $notices = [
             'connected' => __('Store connected to Tijaraq.', 'tijaraq'),
@@ -125,7 +132,7 @@ class Ecomm_Connector_Dashboard_Page
         foreach (self::tabs() as $key => $label) {
             printf('<a href="%s" class="nav-tab %s">%s</a>', esc_url(admin_url('admin.php?page=' . self::SLUG . '&tab=' . $key)), $key === $tab ? 'nav-tab-active' : '', esc_html($label));
         }
-        echo '</nav><div style="max-width:960px;margin-top:16px;">';
+        echo '</nav><div>';
 
         switch ($tab) {
             case 'products':
@@ -141,45 +148,10 @@ class Ecomm_Connector_Dashboard_Page
                 self::render_health();
                 break;
             default:
-                self::render_connection();
+                Ecomm_Connector_Overview::render();
         }
 
         echo '</div></div>';
-    }
-
-    private static function render_connection(): void
-    {
-        $connected = Ecomm_Connector_Connect_Page::is_connected();
-
-        echo '<table class="widefat striped"><tbody>';
-        echo '<tr><th style="width:200px;">' . esc_html__('Status', 'tijaraq') . '</th><td>';
-        echo $connected
-            ? '<span class="ecomm-connector-status is-synced">' . esc_html__('Connected', 'tijaraq') . '</span>'
-            : '<span class="ecomm-connector-status is-failed">' . esc_html__('Not connected', 'tijaraq') . '</span>';
-        echo '</td></tr>';
-        echo '<tr><th>' . esc_html__('Site URL', 'tijaraq') . '</th><td>' . esc_html(home_url()) . '</td></tr>';
-        echo '<tr><th>' . esc_html__('Connected at', 'tijaraq') . '</th><td>' . esc_html( (string) get_option(Ecomm_Connector_Connect_Page::OPTION_CONNECTED_AT, '-')) . '</td></tr>';
-        echo '<tr><th>' . esc_html__('Tijaraq host', 'tijaraq') . '</th><td>' . esc_html(implode(', ', Ecomm_Connector_Connect_Page::allowed_hosts())) . '</td></tr>';
-        echo '</tbody></table>';
-
-        if (!$connected) {
-            echo '<p>' . esc_html__('Start the connection from Tijaraq: Sales channels › Connect store › WooCommerce.', 'tijaraq') . '</p>';
-
-            return;
-        }
-
-        echo '<div style="display:flex;gap:8px;margin-top:12px;">';
-        echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">';
-        echo '<input type="hidden" name="action" value="ecomm_connector_resync">';
-        wp_nonce_field('ecomm_connector_resync', 'ecomm_connector_resync_nonce');
-        submit_button(__('Run connection check', 'tijaraq'), 'secondary', 'submit', false);
-        echo '</form>';
-
-        echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" onsubmit="return confirm(\'' . esc_js(__('Disconnect this store from Tijaraq? Stock and orders stop syncing until you reconnect from Tijaraq.', 'tijaraq')) . '\');">';
-        echo '<input type="hidden" name="action" value="ecomm_connector_disconnect">';
-        wp_nonce_field('ecomm_connector_disconnect', 'ecomm_connector_disconnect_nonce');
-        submit_button(__('Disconnect', 'tijaraq'), 'delete', 'submit', false);
-        echo '</form></div>';
     }
 
     /** The list itself is filled in by assets/add-products.js. */
@@ -295,7 +267,7 @@ class Ecomm_Connector_Dashboard_Page
         }
         $settings = $result['data'] ?? [];
 
-        echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">';
+        echo '<form method="post" class="tijaraq-card" action="' . esc_url(admin_url('admin-post.php')) . '">';
         echo '<input type="hidden" name="action" value="ecomm_connector_save_settings">';
         wp_nonce_field('ecomm_connector_save_settings', 'ecomm_connector_settings_nonce');
         echo '<table class="form-table"><tbody>';

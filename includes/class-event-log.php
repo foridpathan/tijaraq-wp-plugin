@@ -33,8 +33,13 @@ class Ecomm_Connector_Event_Log
             self::create_table();
         }
 
-        // Checked in wp-admin only, to keep front-end requests query-free.
-        if (is_admin() && function_exists('as_has_scheduled_action') && !as_has_scheduled_action(self::PRUNE_HOOK, [], ECOMM_CONNECTOR_AS_GROUP)) {
+        // Checked in wp-admin only, to keep front-end requests query-free. Action Scheduler is not ready before "init".
+        add_action('admin_init', [ __CLASS__, 'schedule_prune' ]);
+    }
+
+    public static function schedule_prune(): void
+    {
+        if (function_exists('as_has_scheduled_action') && !as_has_scheduled_action(self::PRUNE_HOOK, [], ECOMM_CONNECTOR_AS_GROUP)) {
             as_schedule_recurring_action(time() + HOUR_IN_SECONDS, DAY_IN_SECONDS, self::PRUNE_HOOK, [], ECOMM_CONNECTOR_AS_GROUP);
         }
     }
