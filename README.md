@@ -24,6 +24,12 @@ To update, upload the new zip the same way and choose **Replace current with upl
 - PHP 7.4 or newer
 - A store address that starts with `https://`
 
+## What is sent to Tijaraq
+
+Nothing is sent until you authorize the connection. After that, the plugin sends product, stock and order data to `app.tijaraq.com`, including the customer's name, contact details and addresses. The full list is under "External services" in [readme.txt](readme.txt).
+
+[Privacy policy](https://app.tijaraq.com/privacy-policy) · [Terms of service](https://app.tijaraq.com/terms-of-service)
+
 ## For developers
 
 ```sh
@@ -32,4 +38,10 @@ composer test
 sh bin/build.sh            # builds tijaraq.zip
 ```
 
-To release: change the version in both places in `tijaraq.php`, commit, then push a tag with the same number, such as `v0.4.0`. GitHub tests the plugin and publishes the zip.
+To release: change the version in both places in `tijaraq.php` and the `Stable tag` in `readme.txt`, add a changelog entry, commit, then push a tag with the same number, such as `v0.4.0`. GitHub tests the plugin and publishes the zip.
+
+`readme.txt` is the page shown on WordPress.org. This file is the one shown on GitHub.
+
+## License
+
+MIT

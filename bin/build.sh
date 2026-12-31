@@ -11,7 +11,7 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 mkdir "$work/tijaraq"
 cd "$here"
-cp -R tijaraq.php uninstall.php includes assets languages "$work/tijaraq/"
+cp -R tijaraq.php uninstall.php readme.txt includes assets languages "$work/tijaraq/"
 find "$work" -name .DS_Store -delete
 if [ -n "$host" ]; then
     main="$work/tijaraq/tijaraq.php"
