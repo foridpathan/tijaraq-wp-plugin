@@ -3,7 +3,7 @@ Tags: woocommerce, inventory, orders, stock sync, multichannel
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.4.0
+Stable tag: 0.5.0
 License: MIT
 License URI: https://opensource.org/license/mit
 
@@ -15,6 +15,7 @@ Tijaraq brings the products, stock, orders and couriers of all your sales channe
 
 * New orders, status changes and refunds are sent to Tijaraq.
 * Stock changes in Tijaraq update your WooCommerce stock.
+* Products you have in Tijaraq can be added to your store, one, several or all at once, with their variations, prices, stock and photos.
 * Products and variations are matched to your Tijaraq catalog, and you can change a match on the product page.
 * Order status and tracking details from Tijaraq appear on the WooCommerce order.
 * Failed deliveries are retried automatically and listed in a log.
@@ -33,8 +34,10 @@ This plugin connects to Tijaraq (app.tijaraq.com), the service that manages your
 
 * When an order is created, changes status or is refunded: order number, items, totals, payment method, customer note, and the customer's name, email, phone, billing address and shipping address.
 * When a product is created, changed or deleted, or its stock changes: product details such as name, SKU, barcode, description, price, cost, weight, image address, category, brand, variations and stock.
-* When you use the Tijaraq screens in WordPress: your catalog searches, product matches, settings and the ids of the orders shown.
+* When you use the Tijaraq screens in WordPress: your catalog searches, product matches, settings and the ids of the orders shown. When you add products from Tijaraq: the ids, SKUs and prices of the products made in your store.
 * When Tijaraq checks that both sides agree, it requests the same product, stock and order data from your store.
+
+When you add products from Tijaraq, their photos are downloaded once into your media library, from the addresses saved with those products in Tijaraq. A photo that was entered as a link is downloaded from the website it is on, which then sees the address of your server.
 
 Sending stops when you disconnect the store or deactivate the plugin.
 
@@ -59,11 +62,22 @@ Yes. The plugin connects your store to an existing Tijaraq account.
 
 After products are matched, Tijaraq sets the stock in WooCommerce. If a matched product does not manage its own stock, "Manage stock" is switched on for it.
 
+= How do I add products from Tijaraq to my store? =
+
+Open **Tijaraq > Add products**, choose the products and select **Add selected**, or select **Add all**. They are added in the background as drafts, unless you choose to publish them at once. Bundles and services cannot be added.
+
+= Does Tijaraq change products after they are added? =
+
+Only their stock. Names, descriptions, photos and prices that you change in WooCommerce stay as you leave them.
+
 = What happens when I delete the plugin? =
 
 Deleting it removes its settings, connection key, event log and product matches from your WordPress database. Your WooCommerce products and orders stay. Data already sent to Tijaraq is covered by its privacy policy.
 
 == Changelog ==
+
+= 0.5.0 =
+* New: add products from Tijaraq to your store, with their variations, prices, stock and photos.
 
 = 0.4.0 =
 * Stock updates now work for products that did not have "Manage stock" switched on.

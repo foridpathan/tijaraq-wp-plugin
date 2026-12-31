@@ -17,6 +17,8 @@ foreach ([
     'ecomm_connector_connected_at',
     'ecomm_connector_event_log_db_version',
     'ecomm_connector_settings',
+    'ecomm_connector_add_run',
+    'ecomm_connector_add_stop',
 ] as $option) {
     delete_option($option);
 }

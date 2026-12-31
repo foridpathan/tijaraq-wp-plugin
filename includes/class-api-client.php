@@ -56,7 +56,7 @@ class Ecomm_Connector_Api_Client
                 /* translators: %d: HTTP status code */
                 : sprintf(__('Tijaraq request failed (HTTP %d).', 'tijaraq'), $status);
 
-            return new WP_Error('api_error', $message, [ 'status' => $status ]);
+            return new WP_Error('api_error', $message, [ 'status' => $status, 'code' => is_array($decoded) && is_string($decoded['code'] ?? null) ? $decoded['code'] : '' ]);
         }
 
         return is_array($decoded) ? $decoded : [];

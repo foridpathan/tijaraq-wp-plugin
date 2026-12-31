@@ -39,12 +39,54 @@ class Ecomm_Connector_Dashboard_Page
             'nonce' => wp_create_nonce(Ecomm_Connector_Ajax_Handlers::NONCE_ACTION),
             'i18n' => [ 'queued' => __('Queued', 'tijaraq'), 'failed' => __('Could not retry', 'tijaraq') ],
         ]);
+
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- which tab is shown.
+        if (!isset($_GET['tab']) || $_GET['tab'] !== 'products' || !Ecomm_Connector_Connect_Page::is_connected()) {
+            return;
+        }
+
+        wp_enqueue_script('ecomm-connector-add-products', plugins_url('assets/add-products.js', ECOMM_CONNECTOR_FILE), [ 'jquery' ], ECOMM_CONNECTOR_VERSION, true);
+        wp_localize_script('ecomm-connector-add-products', 'TijaraqAddProducts', [
+            'ajaxUrl' => admin_url('admin-ajax.php'),
+            'nonce' => wp_create_nonce(Ecomm_Connector_Ajax_Handlers::NONCE_ACTION),
+            'i18n' => [
+                'loading' => __('Loading…', 'tijaraq'),
+                'error' => __('Something went wrong. Try again.', 'tijaraq'),
+                'empty' => __('This store has every product of Tijaraq that fits.', 'tijaraq'),
+                'allCategories' => __('All categories', 'tijaraq'),
+                /* translators: %s: number of products */
+                'addSelected' => __('Add selected (%s)', 'tijaraq'),
+                /* translators: %s: number of products */
+                'addAll' => __('Add all (%s)', 'tijaraq'),
+                /* translators: %s: number of products */
+                'confirmAll' => __('Add %s products to this store? Products that look like one you already have are left out.', 'tijaraq'),
+                /* translators: %s: number of variants */
+                'variants' => __('%s variants', 'tijaraq'),
+                /* translators: %s: name of a product in this store */
+                'similar' => __('Looks like "%s" in this store. If it is the same, match it on that product instead.', 'tijaraq'),
+                /* translators: 1: page, 2: number of pages */
+                'page' => __('Page %1$s of %2$s', 'tijaraq'),
+                /* translators: %s: name of a product */
+                'select' => __('Select %s', 'tijaraq'),
+                /* translators: 1: finished products, 2: all products */
+                'running' => __('Adding products: %1$s of %2$s. You can leave this page.', 'tijaraq'),
+                /* translators: 1: added products, 2: failed products */
+                'finished' => __('Done: %1$s added, %2$s not added.', 'tijaraq'),
+                /* translators: %s: number of products */
+                'stopped' => __('Stopped. %s products are left.', 'tijaraq'),
+                'stop' => __('Stop', 'tijaraq'),
+                'continue' => __('Continue', 'tijaraq'),
+                'again' => __('Try again', 'tijaraq'),
+                'open' => __('Open product', 'tijaraq'),
+            ],
+        ]);
     }
 
     private static function tabs(): array
     {
         return [
             'connection' => __('Connection', 'tijaraq'),
+            'products' => __('Add products', 'tijaraq'),
             'log' => __('Sync log', 'tijaraq'),
             'settings' => __('Settings', 'tijaraq'),
             'health' => __('Health check', 'tijaraq'),
@@ -86,6 +128,9 @@ class Ecomm_Connector_Dashboard_Page
         echo '</nav><div style="max-width:960px;margin-top:16px;">';
 
         switch ($tab) {
+            case 'products':
+                self::render_products();
+                break;
             case 'log':
                 self::render_log();
                 break;
@@ -135,6 +180,37 @@ class Ecomm_Connector_Dashboard_Page
         wp_nonce_field('ecomm_connector_disconnect', 'ecomm_connector_disconnect_nonce');
         submit_button(__('Disconnect', 'tijaraq'), 'delete', 'submit', false);
         echo '</form></div>';
+    }
+
+    /** The list itself is filled in by assets/add-products.js. */
+    private static function render_products(): void
+    {
+        if (!Ecomm_Connector_Connect_Page::is_connected()) {
+            echo '<p>' . esc_html__('Connect this store to Tijaraq first.', 'tijaraq') . '</p>';
+
+            return;
+        }
+
+        echo '<div id="tijaraq-add-products">';
+        echo '<p>' . esc_html__('These products are in Tijaraq but not in this store. Add them with their variants, prices, stock and photos. The photos are saved in the media library of this store.', 'tijaraq') . '</p>';
+        echo '<div class="tijaraq-run" role="status" hidden></div>';
+        echo '<form class="tijaraq-filter">';
+        echo '<label class="screen-reader-text" for="tijaraq-q">' . esc_html__('Search products', 'tijaraq') . '</label>';
+        echo '<input type="search" id="tijaraq-q" placeholder="' . esc_attr__('Name, SKU or barcode', 'tijaraq') . '"> ';
+        echo '<label class="screen-reader-text" for="tijaraq-category">' . esc_html__('Category', 'tijaraq') . '</label>';
+        echo '<select id="tijaraq-category"><option value="">' . esc_html__('All categories', 'tijaraq') . '</option></select> ';
+        submit_button(__('Search', 'tijaraq'), 'secondary', '', false);
+        echo '</form>';
+        echo '<table class="widefat striped"><thead><tr><td class="check-column"><label class="screen-reader-text" for="tijaraq-page-all">' . esc_html__('Select this page', 'tijaraq') . '</label><input type="checkbox" id="tijaraq-page-all"></td>';
+        echo '<th class="tijaraq-photo"><span class="screen-reader-text">' . esc_html__('Photo', 'tijaraq') . '</span></th><th>' . esc_html__('Product', 'tijaraq') . '</th><th>' . esc_html__('Category', 'tijaraq') . '</th>';
+        echo '<th class="tijaraq-number">' . esc_html__('Price', 'tijaraq') . '</th><th class="tijaraq-number">' . esc_html__('Stock', 'tijaraq') . '</th></tr></thead><tbody></tbody></table>';
+        echo '<div class="tijaraq-pages"><button type="button" class="button tijaraq-previous">' . esc_html__('Previous', 'tijaraq') . '</button> <span></span> <button type="button" class="button tijaraq-next">' . esc_html__('Next', 'tijaraq') . '</button></div>';
+        echo '<fieldset class="tijaraq-status"><legend>' . esc_html__('Add them as', 'tijaraq') . '</legend>';
+        echo '<label><input type="radio" name="tijaraq-publish" value="0" checked> ' . esc_html__('Draft, so you can check them first', 'tijaraq') . '</label>';
+        echo '<label><input type="radio" name="tijaraq-publish" value="1"> ' . esc_html__('Published, for sale at once', 'tijaraq') . '</label></fieldset>';
+        echo '<p><button type="button" class="button button-primary tijaraq-add-selected" disabled></button> <button type="button" class="button tijaraq-add-all" disabled></button></p>';
+        echo '<p class="description">' . esc_html__('Afterwards Tijaraq keeps only the stock up to date. Names, descriptions, photos and prices you change here stay as you leave them.', 'tijaraq') . '</p>';
+        echo '</div>';
     }
 
     private static function render_log(): void

@@ -3,7 +3,7 @@
  * Plugin Name:          Tijaraq
  * Plugin URI:           https://tijaraq.com
  * Description:          Connects this WooCommerce store to Tijaraq - one place for your products, stock, orders and couriers across every channel. Events are delivered through Action Scheduler with retries.
- * Version:              0.4.0
+ * Version:              0.5.0
  * Requires at least:    6.4
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -19,7 +19,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('ECOMM_CONNECTOR_VERSION', '0.4.0');
+define('ECOMM_CONNECTOR_VERSION', '0.5.0');
 define('ECOMM_CONNECTOR_FILE', __FILE__);
 define('ECOMM_CONNECTOR_PATH', plugin_dir_path(__FILE__));
 // Action Scheduler group for every action this plugin schedules.
@@ -86,6 +86,7 @@ add_action('plugins_loaded', function () {
     Ecomm_Connector_Dashboard_Page::init();
     Ecomm_Connector_Event_Hooks::init();
     Ecomm_Connector_Event_Sender::init();
+    Ecomm_Connector_Product_Adder::init();
     Ecomm_Connector_Product_Mapping_Metabox::init();
     Ecomm_Connector_Order_Status::init();
     Ecomm_Connector_Rest_Endpoints::init();

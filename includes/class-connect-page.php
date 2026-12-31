@@ -184,6 +184,8 @@ class Ecomm_Connector_Connect_Page
         delete_option(self::OPTION_SECRET);
         delete_option(self::OPTION_WEBHOOK_URL);
         delete_option(self::OPTION_CONNECTED_AT);
+        // The numbers in it belong to the account that was connected.
+        delete_option(Ecomm_Connector_Product_Adder::OPTION_RUN);
 
         if (function_exists('as_unschedule_all_actions')) {
             as_unschedule_all_actions('', [], ECOMM_CONNECTOR_AS_GROUP);

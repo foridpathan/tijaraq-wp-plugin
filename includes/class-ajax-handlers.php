@@ -16,7 +16,7 @@ class Ecomm_Connector_Ajax_Handlers
 
     public static function init(): void
     {
-        foreach ([ 'mapping_state', 'search_products', 'map_product', 'mapping_action', 'retry_order', 'retry_event' ] as $action) {
+        foreach ([ 'mapping_state', 'search_products', 'map_product', 'mapping_action', 'retry_order', 'retry_event', 'offers', 'add_start', 'add_status', 'add_again', 'add_stop' ] as $action) {
             add_action('wp_ajax_ecomm_connector_' . $action, [ __CLASS__, $action ]);
         }
     }
@@ -118,6 +118,81 @@ class Ecomm_Connector_Ajax_Handlers
         }
 
         self::respond($result);
+    }
+
+    /** Products of Tijaraq that this store does not have. */
+    public static function offers(): void
+    {
+        self::guard();
+        $params = self::offer_filter($_GET);
+        $params['page'] = isset($_GET['paged']) ? max(1, absint($_GET['paged'])) : 1;
+
+        $result = Ecomm_Connector_Api_Client::request('GET', 'catalog/offers', $params);
+        if (is_wp_error($result)) {
+            wp_send_json_error([ 'message' => self::offer_error($result) ], 502);
+        }
+        wp_send_json_success($result);
+    }
+
+    /** Add the chosen products, or everything the filter shows. */
+    public static function add_start(): void
+    {
+        self::guard();
+        $ids = isset($_POST['ids']) ? array_map('absint', explode(',', sanitize_text_field(wp_unslash($_POST['ids'])))) : [];
+
+        if (!empty($_POST['all'])) {
+            $result = Ecomm_Connector_Api_Client::request('GET', 'catalog/offers/ids', self::offer_filter($_POST));
+            if (is_wp_error($result)) {
+                wp_send_json_error([ 'message' => self::offer_error($result) ], 502);
+            }
+            $ids = (array) ( $result['data'] ?? [] );
+        }
+
+        self::add_answer(Ecomm_Connector_Product_Adder::start($ids, !empty($_POST['publish'])));
+    }
+
+    public static function add_status(): void
+    {
+        self::guard();
+        wp_send_json_success(Ecomm_Connector_Product_Adder::status());
+    }
+
+    public static function add_again(): void
+    {
+        self::guard();
+        self::add_answer(Ecomm_Connector_Product_Adder::again());
+    }
+
+    public static function add_stop(): void
+    {
+        self::guard();
+        Ecomm_Connector_Product_Adder::stop();
+        wp_send_json_success(Ecomm_Connector_Product_Adder::status());
+    }
+
+    private static function add_answer( $result ): void
+    {
+        if (is_wp_error($result)) {
+            wp_send_json_error([ 'message' => $result->get_error_message() ], 422);
+        }
+        wp_send_json_success(Ecomm_Connector_Product_Adder::status());
+    }
+
+    private static function offer_filter( array $input ): array
+    {
+        return array_filter([
+            'q' => isset($input['q']) ? mb_substr(sanitize_text_field(wp_unslash($input['q'])), 0, 120) : '',
+            'category' => isset($input['category']) ? sanitize_text_field(wp_unslash($input['category'])) : '',
+        ]);
+    }
+
+    private static function offer_error( $error ): string
+    {
+        $reasons = Ecomm_Connector_Product_Adder::reasons();
+        $status = (int) ( $error->get_error_data()['status'] ?? 0 );
+
+        return $reasons[ Ecomm_Connector_Product_Adder::code($error) ]
+            ?? ( $status === 404 ? __('Your Tijaraq cannot add products to a store yet.', 'tijaraq') : $error->get_error_message() );
     }
 
     /** Re-queue a dead-lettered outbound event from the sync log. */

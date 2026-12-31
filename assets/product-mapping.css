@@ -14,3 +14,14 @@
 .ecomm-connector-status.is-pending { background: #fcf9e8; color: #996800; }
 .ecomm-connector-status.is-failed { background: #fcf0f1; color: #d63638; }
 .ecomm-connector-status.is-not_found, .ecomm-connector-status.is-unknown { background: #f0f0f1; color: #646970; }
+.tijaraq-run { margin: 12px 0; padding: 4px 12px 12px; border: 1px solid #c3c4c7; border-inline-start: 4px solid #2271b1; background: #fff; }
+.tijaraq-run progress { display: block; width: 100%; margin-bottom: 12px; }
+.tijaraq-run ul { max-height: 260px; overflow-y: auto; }
+.tijaraq-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+#tijaraq-add-products td.tijaraq-photo, #tijaraq-add-products th.tijaraq-photo { width: 48px; }
+.tijaraq-photo img { display: block; width: 40px; height: 40px; object-fit: cover; border-radius: 4px; }
+#tijaraq-add-products .tijaraq-number { text-align: end; white-space: nowrap; }
+.tijaraq-similar { color: #996800; }
+.tijaraq-pages { margin: 12px 0; }
+.tijaraq-status { margin: 16px 0; }
+.tijaraq-status label { display: block; margin-top: 6px; }

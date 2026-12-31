@@ -2,3 +2,4 @@ vendor/
 .phpunit.result.cache
 tijaraq.zip
 tijaraq-test.zip
+.DS_Store
