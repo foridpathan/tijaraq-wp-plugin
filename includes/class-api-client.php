@@ -39,7 +39,11 @@ class Ecomm_Connector_Api_Client
             $args['headers']['Content-Type'] = 'application/json';
             $args['headers'] += Ecomm_Connector_Signature::headers($secret, $method, $url, $body, $request_id);
             $args['body'] = $body;
-            $args['method'] = $method;
+            // Many hosts refuse PUT, PATCH and DELETE themselves. Tijaraq reads the real method, which is the signed one, from the header.
+            $args['method'] = 'POST';
+            if ($method !== 'POST') {
+                $args['headers']['X-HTTP-Method-Override'] = $method;
+            }
             $response = wp_remote_request($url, $args);
         }
 

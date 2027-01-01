@@ -274,4 +274,27 @@ class PluginBehaviourTest extends Tijaraq_TestCase
 
         $this->assertSame([5, 5, 5, 5], $deleted);
     }
+
+    public function test_a_delete_travels_as_a_post_that_names_and_signs_the_real_method(): void
+    {
+        $this->connect();
+        $sent = [];
+        Functions\when('wp_remote_request')->alias(function ($url, $args) use (&$sent) {
+            $sent = $args;
+
+            return [];
+        });
+        Functions\when('is_wp_error')->justReturn(false);
+        Functions\when('wp_remote_retrieve_response_code')->justReturn(200);
+        Functions\when('wp_remote_retrieve_body')->justReturn('{}');
+
+        Ecomm_Connector_Api_Client::request('DELETE', 'mappings/7', []);
+
+        $this->assertSame('POST', $sent['method']);
+        $this->assertSame('DELETE', $sent['headers']['X-HTTP-Method-Override']);
+
+        Ecomm_Connector_Api_Client::request('POST', 'mappings/7/confirm', []);
+
+        $this->assertArrayNotHasKey('X-HTTP-Method-Override', $sent['headers']);
+    }
 }

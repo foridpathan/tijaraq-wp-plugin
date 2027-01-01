@@ -81,6 +81,7 @@ Deleting it removes its settings, connection key, event log and product matches 
 * New: an overview with sales, latest orders, stock and your Tijaraq plan.
 * The Tijaraq pages have a new look.
 * Fixed: sync log entries older than 30 days were not removed.
+* Fixed: removing the match of a product failed on some servers.
 
 = 0.5.0 =
 * New: add products from Tijaraq to your store, with their variations, prices, stock and photos.
